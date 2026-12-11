@@ -27,6 +27,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 92px;
@@ -1319,7 +1323,68 @@ svg {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+  margin-top: 18px;
+}
+
+/* ---------- tier picker ---------- */
+
+.tier-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
   margin-top: 22px;
+}
+
+.tier-pick {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding: 11px 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: rgba(21, 18, 15, 0.6);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.tier-pick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tier-pick__name {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tier-pick__price {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--dim);
+  transition: color 0.2s;
+}
+
+.tier-pick:hover {
+  border-color: rgba(236, 229, 216, 0.32);
+}
+
+.tier-pick:has(input:checked) {
+  border-color: rgba(209, 122, 78, 0.6);
+  background: rgba(209, 122, 78, 0.1);
+}
+
+.tier-pick:has(input:checked) .tier-pick__price {
+  color: var(--clay-2);
+}
+
+.tier-pick:has(input:focus-visible) {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
 }
 
 .field {
@@ -1449,6 +1514,13 @@ select.field__input {
 .order__hint {
   margin: 10px 0 0;
   font-size: 11.5px;
+  color: var(--dim);
+}
+
+.order__fine {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  line-height: 1.55;
   color: var(--dim);
 }
 

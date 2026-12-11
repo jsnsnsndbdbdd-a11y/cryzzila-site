@@ -8,9 +8,20 @@ window.CRYZZILA = {
   // Пока пусто — кнопки покажут уведомление.
   discordUrl: "https://discord.gg/9hMByZSHX5",
 
-  // Ссылка на донат-платформу (EasyDonate, Tebex...).
-  // Пока пусто — заявки и оплата идут через Discord.
-  shopUrl: "",
+  // Оплата на сайте: ссылка на страницу товара из донат-платформы
+  // (EasyDonate, Tebex, ЮKassa). {nick} заменится ником игрока.
+  // Пример: "https://easydonate.ru/shop/xxxxx?product=123&nickname={nick}"
+  //
+  // Пока все три пустые — кнопка собирает заявку для Discord.
+  checkout: {
+    rich: "",
+    premium: "",
+    legend: ""
+  },
+
+  // Ранг выдаётся платформой автоматически (плагин донат-панели).
+  // false — ранг выдаём вручную после оплаты.
+  autoDeliver: false,
 
   // Как часто обновлять мониторинг (мс)
   refreshMs: 60000

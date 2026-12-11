@@ -6,7 +6,8 @@
       serverIp: "213.171.18.152:32913",
       version: "1.21.11",
       discordUrl: "",
-      shopUrl: "",
+      checkout: { rich: "", premium: "", legend: "" },
+      autoDeliver: false,
       refreshMs: 60000
     },
     window.CRYZZILA || {}
@@ -44,7 +45,7 @@
 
   /* ---------- links ---------- */
 
-  const links = { discord: cfg.discordUrl, shop: cfg.shopUrl };
+  const links = { discord: cfg.discordUrl };
 
   $$("[data-link]").forEach((el) => {
     const key = el.getAttribute("data-link");
@@ -170,7 +171,27 @@
     $$(".reveal").forEach((el) => observer.observe(el));
   }
 
-  /* ---------- shop order ---------- */
+  /* ---------- checkout ---------- */
+
+  const TIERS = { rich: "Богач", premium: "Премиум", legend: "Легенда" };
+
+  const checkout = cfg.checkout || {};
+
+  function payUrl(tier, nick) {
+    const raw = String(checkout[tier] || "").trim();
+    if (!raw) return "";
+    return raw.replace(/\{(nick|nickname|player|username)\}/gi, encodeURIComponent(nick));
+  }
+
+  function openExternal(url) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
 
   const orderForm = $("#order-form");
 
@@ -179,14 +200,54 @@
     const tierInput = orderForm.elements.tier;
     const contactInput = orderForm.elements.contact;
     const agreeInput = orderForm.elements.agree;
+    const submitLabel = $("#order-submit-label");
+    const ledeEl = $("#order-lede");
     const errorEl = $("#order-error");
     const resultEl = $("#order-result");
+    const resultLabel = $("#order-result-label");
     const textEl = $("#order-text");
+    const payLink = $("#order-paylink");
+    const hintEl = $("#order-hint");
+    const copyBtn = $("[data-copy-order]", orderForm);
+    const discordBtn = $('[data-link="discord"]', orderForm);
+
+    const show = (el, visible) => {
+      if (el) el.hidden = !visible;
+    };
+
+    const hasPay = (tier) => Boolean(payUrl(tier, "x"));
+
+    function syncMode() {
+      const online = hasPay(tierInput.value);
+
+      if (submitLabel) {
+        submitLabel.textContent = online ? "Перейти к оплате" : "Сформировать заявку";
+      }
+
+      if (contactInput) {
+        contactInput.required = !online;
+        contactInput.placeholder = online
+          ? "mail@example.com — для чека"
+          : "mail@example.com или Discord";
+      }
+    }
+
+    if (ledeEl && !Object.keys(TIERS).some(hasPay)) {
+      ledeEl.textContent =
+        "Заполни поля — сайт соберёт заявку. Отправишь её в Discord, там оплата и выдача ранга.";
+    }
+
+    syncMode();
+
+    $$('input[name="tier"]', orderForm).forEach((radio) => {
+      radio.addEventListener("change", syncMode);
+    });
 
     $$("[data-order]").forEach((button) => {
       button.addEventListener("click", () => {
         const value = button.getAttribute("data-order");
-        if (value) tierInput.value = value;
+        if (value && TIERS[value]) tierInput.value = value;
+        syncMode();
 
         orderForm.scrollIntoView({
           behavior: reduceMotion ? "auto" : "smooth",
@@ -200,10 +261,12 @@
     orderForm.addEventListener("submit", (event) => {
       event.preventDefault();
       if (errorEl) errorEl.textContent = "";
-      if (resultEl) resultEl.hidden = true;
+      show(resultEl, false);
 
+      const tier = tierInput.value;
       const nick = nickInput.value.trim();
-      const contact = contactInput.value.trim();
+      const email = contactInput.value.trim();
+      const url = payUrl(tier, nick);
 
       if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) {
         if (errorEl) errorEl.textContent = "Ник: 3–16 символов, латиница, цифры и подчёркивание.";
@@ -211,8 +274,14 @@
         return;
       }
 
-      if (contact.length < 3) {
-        if (errorEl) errorEl.textContent = "Укажи Discord или почту — туда придёт ответ.";
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        if (errorEl) errorEl.textContent = "Почта выглядит неверно — проверь адрес.";
+        contactInput.focus();
+        return;
+      }
+
+      if (!url && !email) {
+        if (errorEl) errorEl.textContent = "Укажи почту или Discord — туда придёт ответ по заявке.";
         contactInput.focus();
         return;
       }
@@ -223,16 +292,52 @@
         return;
       }
 
+      if (url) {
+        show(textEl, false);
+        show(copyBtn, false);
+        show(discordBtn, false);
+
+        if (payLink) {
+          payLink.href = url;
+          show(payLink, true);
+        }
+
+        if (resultLabel) resultLabel.textContent = "Оплата открыта";
+        if (hintEl) {
+          hintEl.textContent = cfg.autoDeliver
+            ? "Ранг выдаётся автоматически после оплаты. Если префикса нет через 5 минут — напиши в Discord."
+            : "После оплаты пришли чек в Discord — выдадим ранг вручную.";
+        }
+
+        openExternal(url);
+        show(resultEl, true);
+        if (resultEl) {
+          resultEl.scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "nearest"
+          });
+        }
+        toast("Открыли оплату в новой вкладке");
+        return;
+      }
+
       const text = [
         "Заявка на привилегию · SMP CryzZiLA",
-        "Ранг: " + tierInput.value,
+        "Ранг: " + (TIERS[tier] || tier),
         "Ник: " + nick,
-        "Контакт: " + contact
+        "Контакт: " + email
       ].join("\n");
 
       if (textEl) textEl.textContent = text;
+      show(textEl, true);
+      show(copyBtn, true);
+      show(discordBtn, true);
+      show(payLink, false);
+      if (resultLabel) resultLabel.textContent = "Заявка готова";
+      if (hintEl) hintEl.textContent = "Вставь заявку в тикет «Магазин».";
+
+      show(resultEl, true);
       if (resultEl) {
-        resultEl.hidden = false;
         resultEl.scrollIntoView({
           behavior: reduceMotion ? "auto" : "smooth",
           block: "nearest"
@@ -241,10 +346,8 @@
       toast("Заявка готова — скопируй и отправь в Discord");
     });
 
-    const copyOrder = $("[data-copy-order]");
-
-    if (copyOrder) {
-      copyOrder.addEventListener("click", async () => {
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
         const ok = await copyText((textEl && textEl.textContent) || "");
         toast(ok ? "Заявка скопирована" : "Не вышло скопировать — выдели текст вручную");
       });

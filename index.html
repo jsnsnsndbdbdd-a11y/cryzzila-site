@@ -105,7 +105,7 @@
           <a href="#inside">Внутри</a>
           <a href="#how">Вход</a>
           <a href="#shop">Магазин</a>
-          <a href="#register">Регистрация</a>
+          <a href="#checkout">Оплата</a>
           <a href="#status">Онлайн</a>
         </nav>
 
@@ -135,7 +135,7 @@
         <a href="#inside">Внутри</a>
         <a href="#how">Вход</a>
         <a href="#shop">Магазин</a>
-        <a href="#register">Регистрация</a>
+        <a href="#checkout">Оплата</a>
         <a href="#status">Онлайн</a>
         <a class="btn btn--primary" data-link="discord" href="#">
           <svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg>
@@ -363,7 +363,7 @@
             </div>
             <p class="section__lede">
               Три ранга на сезон. Косметика и удобные команды — без креатива, предметов
-              и преимущества в PvP.
+              и преимущества в PvP. Оплата на сайте, ранг привязывается к нику.
             </p>
           </div>
 
@@ -380,8 +380,8 @@
                 <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>VIP-возможности в кланах</li>
               </ul>
               <div class="tier__buy">
-                <button class="btn btn--ghost btn--block" type="button" data-order="Богач — 149 ₽">
-                  Оформить
+                <button class="btn btn--ghost btn--block" type="button" data-order="rich">
+                  Купить
                   <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
                 </button>
                 <p class="tier__note">Для тех, кто хочет выделиться, но играет без удобных команд.</p>
@@ -408,8 +408,8 @@
                 <span class="tier__preview-text">привет</span>
               </div>
               <div class="tier__buy">
-                <button class="btn btn--primary btn--block" type="button" data-order="Премиум — 349 ₽">
-                  Оформить
+                <button class="btn btn--primary btn--block" type="button" data-order="premium">
+                  Купить
                   <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
                 </button>
                 <p class="tier__note">Удобства без влияния на бой: крафт, сундук и дом всегда под рукой.</p>
@@ -428,8 +428,8 @@
                 <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Самый заметный префикс в TAB</li>
               </ul>
               <div class="tier__buy">
-                <button class="btn btn--ghost btn--block" type="button" data-order="Легенда — 699 ₽">
-                  Оформить
+                <button class="btn btn--ghost btn--block" type="button" data-order="legend">
+                  Купить
                   <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
                 </button>
                 <p class="tier__note">Для тех, кто живёт на сервере сезонами и строит много.</p>
@@ -437,13 +437,32 @@
             </article>
           </div>
 
-          <div class="register" id="register">
+          <div class="register" id="checkout">
             <form class="order reveal" id="order-form" novalidate>
-              <span class="tier__tag">Регистрация</span>
-              <h3 class="order__title">Заявка на привилегию</h3>
-              <p class="order__lede">
-                Заполни поля — сайт соберёт заявку. Отправишь её в Discord, там оплата и выдача ранга.
+              <span class="tier__tag">Оплата</span>
+              <h3 class="order__title">Оформить ранг</h3>
+              <p class="order__lede" id="order-lede">
+                Выбери ранг и напиши ник — сайт откроет страницу оплаты. Пароль от аккаунта
+                вводить не нужно.
               </p>
+
+              <div class="tier-picker" role="radiogroup" aria-label="Ранг">
+                <label class="tier-pick">
+                  <input type="radio" name="tier" value="rich" />
+                  <span class="tier-pick__name">Богач</span>
+                  <span class="tier-pick__price">149 ₽</span>
+                </label>
+                <label class="tier-pick">
+                  <input type="radio" name="tier" value="premium" checked />
+                  <span class="tier-pick__name">Премиум</span>
+                  <span class="tier-pick__price">349 ₽</span>
+                </label>
+                <label class="tier-pick">
+                  <input type="radio" name="tier" value="legend" />
+                  <span class="tier-pick__name">Легенда</span>
+                  <span class="tier-pick__price">699 ₽</span>
+                </label>
+              </div>
 
               <div class="order__grid">
                 <label class="field">
@@ -460,21 +479,13 @@
                   />
                 </label>
                 <label class="field">
-                  <span class="field__label">Ранг</span>
-                  <select class="field__input" name="tier">
-                    <option>Богач — 149 ₽</option>
-                    <option selected>Премиум — 349 ₽</option>
-                    <option>Легенда — 699 ₽</option>
-                  </select>
-                </label>
-                <label class="field field--wide">
-                  <span class="field__label">Discord или почта для связи</span>
+                  <span class="field__label">Почта для чека</span>
                   <input
                     class="field__input"
                     name="contact"
-                    type="text"
+                    type="email"
                     autocomplete="email"
-                    placeholder="@nickname или mail@example.com"
+                    placeholder="mail@example.com"
                     required
                   />
                 </label>
@@ -485,28 +496,44 @@
                 <span>Мне 14+ и я согласен с правилами сервера</span>
               </label>
 
-              <button class="btn btn--primary btn--lg btn--block" type="submit">
-                Сформировать заявку
+              <button class="btn btn--primary btn--lg btn--block" type="submit" id="order-submit">
+                <span id="order-submit-label">Перейти к оплате</span>
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </button>
 
               <p class="order__error" id="order-error" role="alert"></p>
 
               <div class="order__result" id="order-result" hidden>
-                <span class="order__result-label">Заявка готова</span>
-                <pre class="order__text" id="order-text"></pre>
+                <span class="order__result-label" id="order-result-label">Оплата открыта</span>
+                <pre class="order__text" id="order-text" hidden></pre>
                 <div class="order__actions">
-                  <button class="btn btn--ghost" type="button" data-copy-order>
+                  <a
+                    class="btn btn--primary"
+                    id="order-paylink"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden
+                  >
+                    Открыть оплату
+                    <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                  </a>
+                  <button class="btn btn--ghost" type="button" data-copy-order hidden>
                     <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
                     Скопировать
                   </button>
-                  <a class="btn btn--primary" data-link="discord" href="#">
+                  <a class="btn btn--primary" data-link="discord" href="#" hidden>
                     Открыть Discord
                     <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
                   </a>
                 </div>
-                <p class="order__hint">Вставь заявку в тикет «Магазин».</p>
+                <p class="order__hint" id="order-hint"></p>
               </div>
+
+              <p class="order__fine">
+                Нет аккаунта в игре? Зайди на сервер и выполни
+                <span class="mono">/register</span> — ранг привяжется к нику автоматически.
+              </p>
             </form>
 
             <aside class="tier tier--limits reveal">
@@ -525,8 +552,9 @@
           </div>
 
           <p class="shop__note">
-            Оплата — вручную через Discord: без подписок и скрытых списаний. Ранг выдаётся
-            на аккаунт по нику и действует до конца сезона. Деньги идут на хостинг, бэкапы и обновления.
+            Оплата проходит на стороне донат-платформы: карта, СБП или кошелёк. Ранг
+            привязывается к нику и действует до конца сезона. Деньги идут на хостинг,
+            бэкапы и обновления.
           </p>
         </div>
       </section>
