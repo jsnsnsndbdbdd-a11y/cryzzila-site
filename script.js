@@ -69,6 +69,23 @@
     }
   });
 
+  /* ---------- buy ---------- */
+
+  const buyUrl = (cfg.shopUrl || "").trim() || (cfg.discordUrl || "").trim();
+
+  $$("[data-buy]").forEach((button) => {
+    if (!buyUrl) {
+      button.setAttribute("aria-disabled", "true");
+      button.classList.add("is-disabled");
+      button.addEventListener("click", () => toast("Ссылка на магазин пока не добавлена"));
+      return;
+    }
+
+    button.addEventListener("click", () => {
+      window.open(buyUrl, "_blank", "noopener,noreferrer");
+    });
+  });
+
   /* ---------- copy IP ---------- */
 
   async function copyText(text) {
