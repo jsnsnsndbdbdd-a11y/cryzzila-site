@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SMP CryzZiLA — выживание на Java 1.21.11</title>
+    <meta
+      name="description"
+      content="SMP-сервер на Java 1.21.11: защищённый спавн, экономика, кланы и голосовой чат. IP: 213.171.18.152:32913."
+    />
+    <meta name="theme-color" content="#15120f" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="SMP CryzZiLA" />
+    <meta property="og:title" content="SMP CryzZiLA — выживание на Java 1.21.11" />
+    <meta
+      property="og:description"
+      content="Мир без вайпов, защищённый спавн, экономика и голосовой чат. Заходи: 213.171.18.152:32913."
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1612'/%3E%3Cpath d='M14 22h36M14 32h24M14 42h30' stroke='%23d17a4e' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Перейти к содержимому</a>
+
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" />
+        <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m4 12 5 5L20 6" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-up-right" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M8 7h9v9" />
+      </symbol>
+      <symbol id="i-discord" viewBox="0 0 24 24">
+        <path d="M8.4 8.2c2.3-1 4.9-1 7.2 0M7 16.4c3.3 1.6 6.7 1.6 10 0" />
+        <path d="M8 17c-2.1-1.2-2.8-6.4-.7-8.9C8.5 6.7 10.2 6.2 12 6.2s3.5.5 4.7 1.9c2.1 2.5 1.4 7.7-.7 8.9" />
+        <circle cx="9.4" cy="12" r="0.9" />
+        <circle cx="14.6" cy="12" r="0.9" />
+      </symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24">
+        <rect x="9" y="3" width="6" height="11" rx="3" />
+        <path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6" />
+      </symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="6" rx="7" ry="3" />
+        <path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6" />
+        <path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" />
+        <circle cx="9.5" cy="7" r="3.2" />
+        <path d="M17 4.2a3.2 3.2 0 0 1 0 6.2M21 20v-1.5a4 4 0 0 0-3-3.8" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 20 6v6c0 4.4-3.2 7.6-8 9-4.8-1.4-8-4.6-8-9V6l8-3Z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
+      </symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24">
+        <path d="M12 3v18M5 7h14" />
+        <path d="m7 7-3 6a3 3 0 0 0 6 0L7 7ZM17 7l-3 6a3 3 0 0 0 6 0l-3-6Z" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-up" viewBox="0 0 24 24">
+        <path d="M12 19V5M6 11l6-6 6 6" />
+      </symbol>
+    </svg>
+
+    <header class="nav" id="top">
+      <div class="nav__inner">
+        <a class="brand" href="#top" aria-label="SMP CryzZiLA — наверх">
+          <span class="brand__chip">SMP</span>
+          <span class="brand__name">CryzZiLA</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Основная навигация">
+          <a href="#inside">Внутри</a>
+          <a href="#how">Вход</a>
+          <a href="#support">Поддержать</a>
+          <a href="#status">Онлайн</a>
+        </nav>
+
+        <span class="nav__live" id="nav-live" title="Игроков онлайн">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="nav-players">—</span>
+        </span>
+
+        <a class="btn btn--ghost btn--sm nav__discord" data-link="discord" href="#">
+          <svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg>
+          Discord
+        </a>
+
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-mobile"
+          aria-label="Открыть меню"
+        >
+          <svg class="icon nav__toggle-open" aria-hidden="true"><use href="#i-menu" /></svg>
+          <svg class="icon nav__toggle-close" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+
+      <div class="nav__mobile" id="nav-mobile">
+        <a href="#inside">Внутри</a>
+        <a href="#how">Вход</a>
+        <a href="#support">Поддержать</a>
+        <a href="#status">Онлайн</a>
+        <a class="btn btn--primary" data-link="discord" href="#">
+          <svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg>
+          Discord
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__inner">
+          <div class="hero__grid">
+            <div class="hero__copy">
+              <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Java 1.21.11 · Paper · Survival</p>
+
+              <h1 id="hero-title">Строим. Торгуем.<br /><span class="accent">Не сбрасываем.</span></h1>
+
+              <p class="lede">
+                SMP с защищённым спавном, живой экономикой и голосовым чатом.
+                Заходи по IP — регистрация занимает полминуты.
+              </p>
+
+              <div class="ip-card">
+                <span class="ip-card__label">IP сервера</span>
+                <div class="ip-card__row">
+                  <code data-ip>213.171.18.152:32913</code>
+                  <button class="ip-card__copy" type="button" data-copy aria-label="Скопировать IP">
+                    <svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy" /></svg>
+                    <svg class="icon icon--check" aria-hidden="true"><use href="#i-check" /></svg>
+                  </button>
+                </div>
+                <span class="ip-card__hint">Java <span data-version>1.21.11</span> · без модов</span>
+              </div>
+
+              <div class="hero__cta">
+                <button class="btn btn--primary" type="button" data-copy>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+                  Скопировать IP
+                </button>
+                <a class="btn btn--ghost" data-link="discord" href="#">
+                  <svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg>
+                  Discord
+                </a>
+              </div>
+            </div>
+
+            <aside class="status" id="status" aria-live="polite" aria-label="Статус сервера">
+              <div class="status__head">
+                <span class="status__title">server.status</span>
+                <span class="status__live" id="status-live">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span id="status-label">Проверяю…</span>
+                </span>
+              </div>
+
+              <div class="status__players">
+                <span id="players-online">—</span>
+                <span class="status__slash">/</span>
+                <span id="players-max">—</span>
+                <span class="status__players-label">игроков</span>
+              </div>
+
+              <div class="status__meter" aria-hidden="true"><span id="players-meter"></span></div>
+
+              <dl class="status__rows">
+                <div><dt>Версия</dt><dd id="server-version">1.21.11</dd></div>
+                <div><dt>Ядро</dt><dd>Paper</dd></div>
+                <div><dt>Режим</dt><dd>Survival</dd></div>
+                <div><dt>Обновлено</dt><dd id="status-updated">—</dd></div>
+              </dl>
+
+              <p class="status__motd" id="status-motd">Подключаюсь к мониторингу…</p>
+              <p class="status__note">Данные: mcsrvstat.us · обновление раз в минуту</p>
+            </aside>
+          </div>
+
+          <div class="ticker" aria-hidden="true">
+            <div class="ticker__track">
+              <span>Выживание</span><span class="ticker__sep">/</span>
+              <span>Кланы</span><span class="ticker__sep">/</span>
+              <span>Экономика</span><span class="ticker__sep">/</span>
+              <span>Голосовой чат</span><span class="ticker__sep">/</span>
+              <span>Защищённый спавн</span><span class="ticker__sep">/</span>
+              <span>Paper 1.21.11</span><span class="ticker__sep">/</span>
+              <span>Без вайпов</span><span class="ticker__sep">/</span>
+              <span>Выживание</span><span class="ticker__sep">/</span>
+              <span>Кланы</span><span class="ticker__sep">/</span>
+              <span>Экономика</span><span class="ticker__sep">/</span>
+              <span>Голосовой чат</span><span class="ticker__sep">/</span>
+              <span>Защищённый спавн</span><span class="ticker__sep">/</span>
+              <span>Paper 1.21.11</span><span class="ticker__sep">/</span>
+              <span>Без вайпов</span><span class="ticker__sep">/</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="inside" aria-labelledby="inside-title">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="kicker">01 / Внутри</p>
+              <h2 id="inside-title">Что здесь есть</h2>
+            </div>
+            <p class="section__lede">Коротко, без списка «уникальных механик» ради галочки.</p>
+          </div>
+
+          <div class="bento">
+            <article class="tile tile--hero reveal">
+              <div class="tile__top">
+                <h3>Мир без вайпов</h3>
+                <p>
+                  Карта одна и надолго. Спавн восстановлен, регион закрыт от чужих, деревья на месте.
+                  Строй так, будто останешься здесь надолго — потому что останешься.
+                </p>
+              </div>
+              <div class="tile__meta">
+                <span>Сезон 1 · с 11 декабря 2026</span>
+                <span class="blocks" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </span>
+              </div>
+            </article>
+
+            <article class="tile tile--voice reveal">
+              <div class="tile__icon"><svg class="icon" aria-hidden="true"><use href="#i-mic" /></svg></div>
+              <h3>Голос рядом</h3>
+              <p>
+                Proximity voice chat: слышно тех, кто стоит рядом. Хочешь тишины — выключается
+                в настройках клиента.
+              </p>
+              <div class="wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </article>
+
+            <article class="tile tile--economy reveal">
+              <div class="tile__icon"><svg class="icon" aria-hidden="true"><use href="#i-coins" /></svg></div>
+              <h3>Экономика</h3>
+              <p>Игровая валюта и <span class="mono">/pay</span>. Без витрины «победить за деньги».</p>
+            </article>
+
+            <article class="tile tile--clans reveal">
+              <div class="tile__icon"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></div>
+              <h3>Кланы</h3>
+              <p>Свой тег, свои люди и клановый чат.</p>
+            </article>
+
+            <article class="tile tile--protect reveal">
+              <div class="tile__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></div>
+              <h3>Спавн под защитой</h3>
+              <p>Центр карты закрыт для чужих: ни сломать, ни поджечь, ни открыть сундук. Дальше — твоя стройка.</p>
+            </article>
+
+            <article class="tile tile--stability reveal">
+              <div class="tile__icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg></div>
+              <h3>Без лагов</h3>
+              <p>Paper 1.21.11 и оптимизации. Лаги чиним, а не ждём следующего рестарта.</p>
+              <div class="tps" aria-hidden="true">
+                <span class="tps__bars">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </span>
+                <span class="tps__label">TPS 20.0</span>
+              </div>
+            </article>
+
+            <article class="tile tile--rules reveal">
+              <div class="tile__icon"><svg class="icon" aria-hidden="true"><use href="#i-scale" /></svg></div>
+              <h3>Три правила</h3>
+              <ol class="rules">
+                <li>Не гриферить и не воровать.</li>
+                <li>Читы и X-Ray — бан.</li>
+                <li>Споры решают админы, а не толпа.</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="kicker">02 / Вход</p>
+              <h2 id="how-title">Три шага до спавна</h2>
+            </div>
+            <p class="section__lede">Ничего скачивать не нужно. Только Java-клиент и IP.</p>
+          </div>
+
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step__num">01</span>
+              <h3>Запусти Java 1.21.11</h3>
+              <p>Подойдёт официальный лаунчер или любой другой. Моды не нужны.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step__num">02</span>
+              <h3>Добавь сервер</h3>
+              <p>Multiplayer → Add Server → вставь IP <span class="mono">213.171.18.152:32913</span>.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step__num">03</span>
+              <h3>Зарегистрируйся</h3>
+              <p>На спавне введи <span class="mono">/register пароль пароль</span>. Дальше — <span class="mono">/login</span> при входе.</p>
+            </li>
+          </ol>
+
+          <p class="how__note">
+            Забыл пароль — восстановление через привязанную почту, команда <span class="mono">/email</span> в игре.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="support" aria-labelledby="support-title">
+        <div class="wrap">
+          <div class="support">
+            <div class="support__copy reveal">
+              <p class="kicker">03 / Поддержать</p>
+              <h2 id="support-title">Сервер живёт на донаты, не на рекламе.</h2>
+              <p>
+                Привилегии дают косметику и удобства — без «победить за деньги».
+                Оплата идёт на хостинг, бэкапы и обновления.
+              </p>
+              <div class="support__points">
+                <span>Косметика и удобства</span>
+                <span>Без преимуществ в PvP</span>
+                <span>Оплата онлайн</span>
+              </div>
+            </div>
+
+            <div class="support__card reveal">
+              <div>
+                <span class="support__label">Магазин</span>
+                <p class="support__title">Привилегии и наборы</p>
+              </div>
+              <a class="btn btn--primary btn--lg btn--block" data-link="shop" href="#">
+                Открыть магазин
+                <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+              </a>
+              <p class="support__hint">Привилегии не влияют на баланс. Выдача после оплаты.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <div class="footer__brand">
+          <a class="brand" href="#top" aria-label="SMP CryzZiLA — наверх">
+            <span class="brand__chip">SMP</span>
+            <span class="brand__name">CryzZiLA</span>
+          </a>
+          <p class="footer__meta">
+            Java <span data-version>1.21.11</span> · Paper<br />
+            <span class="mono" data-ip>213.171.18.152:32913</span>
+          </p>
+        </div>
+
+        <nav class="footer__links" aria-label="Ссылки в подвале">
+          <a data-link="discord" href="#">Discord</a>
+          <a data-link="shop" href="#">Магазин</a>
+          <a href="#how">Как зайти</a>
+          <a href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#i-up" /></svg></a>
+        </nav>
+
+        <p class="footer__legal">
+          © <span data-year>2026</span> SMP CryzZiLA. Не связан с Mojang Studios или Microsoft.
+        </p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

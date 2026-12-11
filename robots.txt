@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Сайт SMP CryzZiLA. Индексировать можно всё.
