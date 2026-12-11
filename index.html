@@ -105,6 +105,7 @@
           <a href="#inside">Внутри</a>
           <a href="#how">Вход</a>
           <a href="#shop">Магазин</a>
+          <a href="#register">Регистрация</a>
           <a href="#status">Онлайн</a>
         </nav>
 
@@ -134,6 +135,7 @@
         <a href="#inside">Внутри</a>
         <a href="#how">Вход</a>
         <a href="#shop">Магазин</a>
+        <a href="#register">Регистрация</a>
         <a href="#status">Онлайн</a>
         <a class="btn btn--primary" data-link="discord" href="#">
           <svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg>
@@ -360,78 +362,154 @@
               <h2 id="shop-title">Привилегии</h2>
             </div>
             <p class="section__lede">
-              Один платный ранг. Даёт удобства и косметику, но не трогает баланс, PvP и правила.
+              Три ранга на сезон. Косметика и удобные команды — без креатива, предметов
+              и преимущества в PvP.
             </p>
           </div>
 
           <div class="shop__grid">
-            <article class="tier tier--featured reveal">
-              <div class="tier__head">
-                <span class="tier__tag">Платный ранг</span>
-                <h3 class="tier__name">Богач</h3>
-                <p class="tier__tagline">
-                  Префикс <span class="mono">[Богач]</span> в чате и TAB плюс всё, что есть у обычного игрока.
-                </p>
-              </div>
-
+            <article class="tier tier--rich reveal">
+              <span class="tier__tag">Старт</span>
+              <h3 class="tier__name">Богач</h3>
+              <div class="tier__amount"><span>149</span> ₽ <small>/ сезон</small></div>
               <ul class="perks">
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
-                  Золотой префикс <span class="mono">[Богач]</span> в чате и списке игроков
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
-                  Цветной ник: <span class="mono">/nick</span> с hex-цветами
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
-                  Цветные таблички: любой цвет и формат текста на знаках
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
-                  Вход без капчи: сессия по IP запоминается
-                </li>
-                <li>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>
-                  VIP-возможности в кланах
-                </li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Префикс <span class="mono">[Богач]</span> в чате и TAB</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Цветной ник: <span class="mono">/nick</span> с hex-цветами</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Цветные таблички на знаках</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Вход без капчи: VIP-сессия по IP</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>VIP-возможности в кланах</li>
               </ul>
+              <div class="tier__buy">
+                <button class="btn btn--ghost btn--block" type="button" data-order="Богач — 149 ₽">
+                  Оформить
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </button>
+                <p class="tier__note">Для тех, кто хочет выделиться, но играет без удобных команд.</p>
+              </div>
+            </article>
 
+            <article class="tier tier--premium reveal">
+              <div class="tier__top">
+                <span class="tier__tag">Выбор большинства</span>
+                <h3 class="tier__name">Премиум</h3>
+                <div class="tier__amount"><span>349</span> ₽ <small>/ сезон</small></div>
+              </div>
+              <ul class="perks">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Всё из «Богач»</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="mono">/hat</span> — надеть блок на голову</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="mono">/enderchest</span>, <span class="mono">/workbench</span>, <span class="mono">/anvil</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span class="mono">/back</span> — вернуться к месту смерти</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Пять точек дома через <span class="mono">/sethome</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Цветной чат</li>
+              </ul>
               <div class="tier__preview" aria-hidden="true">
-                <span class="tier__preview-prefix">[Богач]</span>
+                <span class="tier__preview-prefix">[Премиум]</span>
                 <span class="tier__preview-name">Игрок:</span>
                 <span class="tier__preview-text">привет</span>
               </div>
-
               <div class="tier__buy">
-                <div class="tier__price">
-                  <span class="tier__price-label">Цена</span>
-                  <span class="tier__price-value">по договорённости</span>
-                </div>
-                <button class="btn btn--primary btn--lg btn--block" type="button" data-buy>
-                  Забрать «Богач»
+                <button class="btn btn--primary btn--block" type="button" data-order="Премиум — 349 ₽">
+                  Оформить
                   <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
                 </button>
-                <p class="tier__note">
-                  Цена зависит от сезона. Актуальную назовут в Discord, ранг выдаётся вручную.
-                </p>
+                <p class="tier__note">Удобства без влияния на бой: крафт, сундук и дом всегда под рукой.</p>
               </div>
             </article>
 
-            <article class="tier tier--base reveal">
-              <span class="tier__tag">Бесплатно</span>
-              <h3 class="tier__name">Игрок</h3>
-              <p class="tier__tagline">Выдаётся автоматически после <span class="mono">/register</span>.</p>
-              <ul class="perks perks--compact">
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Спавн под защитой</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Экономика и <span class="mono">/pay</span></li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Кланы и клановый чат</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Голосовой чат рядом</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Восстановление пароля по почте</li>
+            <article class="tier tier--legend reveal">
+              <span class="tier__tag">Максимум</span>
+              <h3 class="tier__name">Легенда</h3>
+              <div class="tier__amount"><span>699</span> ₽ <small>/ сезон</small></div>
+              <ul class="perks">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Всё из «Премиум»</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Неограниченное число домов</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Вход на полный сервер</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Своё время и погода: <span class="mono">/ptime</span>, <span class="mono">/pweather</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Самый заметный префикс в TAB</li>
               </ul>
+              <div class="tier__buy">
+                <button class="btn btn--ghost btn--block" type="button" data-order="Легенда — 699 ₽">
+                  Оформить
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </button>
+                <p class="tier__note">Для тех, кто живёт на сервере сезонами и строит много.</p>
+              </div>
             </article>
+          </div>
 
-            <article class="tier tier--limits reveal">
+          <div class="register" id="register">
+            <form class="order reveal" id="order-form" novalidate>
+              <span class="tier__tag">Регистрация</span>
+              <h3 class="order__title">Заявка на привилегию</h3>
+              <p class="order__lede">
+                Заполни поля — сайт соберёт заявку. Отправишь её в Discord, там оплата и выдача ранга.
+              </p>
+
+              <div class="order__grid">
+                <label class="field">
+                  <span class="field__label">Ник в Minecraft</span>
+                  <input
+                    class="field__input"
+                    name="nick"
+                    type="text"
+                    autocomplete="username"
+                    spellcheck="false"
+                    placeholder="Steve"
+                    maxlength="16"
+                    required
+                  />
+                </label>
+                <label class="field">
+                  <span class="field__label">Ранг</span>
+                  <select class="field__input" name="tier">
+                    <option>Богач — 149 ₽</option>
+                    <option selected>Премиум — 349 ₽</option>
+                    <option>Легенда — 699 ₽</option>
+                  </select>
+                </label>
+                <label class="field field--wide">
+                  <span class="field__label">Discord или почта для связи</span>
+                  <input
+                    class="field__input"
+                    name="contact"
+                    type="text"
+                    autocomplete="email"
+                    placeholder="@nickname или mail@example.com"
+                    required
+                  />
+                </label>
+              </div>
+
+              <label class="check">
+                <input type="checkbox" name="agree" required />
+                <span>Мне 14+ и я согласен с правилами сервера</span>
+              </label>
+
+              <button class="btn btn--primary btn--lg btn--block" type="submit">
+                Сформировать заявку
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </button>
+
+              <p class="order__error" id="order-error" role="alert"></p>
+
+              <div class="order__result" id="order-result" hidden>
+                <span class="order__result-label">Заявка готова</span>
+                <pre class="order__text" id="order-text"></pre>
+                <div class="order__actions">
+                  <button class="btn btn--ghost" type="button" data-copy-order>
+                    <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+                    Скопировать
+                  </button>
+                  <a class="btn btn--primary" data-link="discord" href="#">
+                    Открыть Discord
+                    <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
+                  </a>
+                </div>
+                <p class="order__hint">Вставь заявку в тикет «Магазин».</p>
+              </div>
+            </form>
+
+            <aside class="tier tier--limits reveal">
               <span class="tier__tag">Границы</span>
               <h3 class="tier__name">Чего не купить</h3>
               <ul class="perks perks--neg">
@@ -440,25 +518,15 @@
                 <li><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>Обход правил и снятие бана</li>
                 <li><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>Преимущество в PvP</li>
               </ul>
-            </article>
-
-            <article class="tier tier--how reveal">
-              <span class="tier__tag">Как купить</span>
-              <ol class="buy-steps">
-                <li><span class="buy-steps__num">01</span>Заходи в Discord</li>
-                <li><span class="buy-steps__num">02</span>Открывай тикет «Магазин»</li>
-                <li><span class="buy-steps__num">03</span>Оплата и выдача ранга</li>
-              </ol>
-              <a class="tier__link" data-link="discord" href="#">
-                Открыть Discord
-                <svg class="icon" aria-hidden="true"><use href="#i-up-right" /></svg>
-              </a>
-            </article>
+              <p class="tier__note">
+                Ранги не дают силы, брони и оружия. Только оформление и удобные команды.
+              </p>
+            </aside>
           </div>
 
           <p class="shop__note">
-            Деньги идут на хостинг, бэкапы и обновления. Оплата — вручную через Discord: без подписок
-            и скрытых списаний.
+            Оплата — вручную через Discord: без подписок и скрытых списаний. Ранг выдаётся
+            на аккаунт по нику и действует до конца сезона. Деньги идут на хостинг, бэкапы и обновления.
           </p>
         </div>
       </section>

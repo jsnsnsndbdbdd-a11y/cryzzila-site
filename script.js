@@ -69,23 +69,6 @@
     }
   });
 
-  /* ---------- buy ---------- */
-
-  const buyUrl = (cfg.shopUrl || "").trim() || (cfg.discordUrl || "").trim();
-
-  $$("[data-buy]").forEach((button) => {
-    if (!buyUrl) {
-      button.setAttribute("aria-disabled", "true");
-      button.classList.add("is-disabled");
-      button.addEventListener("click", () => toast("Ссылка на магазин пока не добавлена"));
-      return;
-    }
-
-    button.addEventListener("click", () => {
-      window.open(buyUrl, "_blank", "noopener,noreferrer");
-    });
-  });
-
   /* ---------- copy IP ---------- */
 
   async function copyText(text) {
@@ -185,6 +168,87 @@
     );
 
     $$(".reveal").forEach((el) => observer.observe(el));
+  }
+
+  /* ---------- shop order ---------- */
+
+  const orderForm = $("#order-form");
+
+  if (orderForm) {
+    const nickInput = orderForm.elements.nick;
+    const tierInput = orderForm.elements.tier;
+    const contactInput = orderForm.elements.contact;
+    const agreeInput = orderForm.elements.agree;
+    const errorEl = $("#order-error");
+    const resultEl = $("#order-result");
+    const textEl = $("#order-text");
+
+    $$("[data-order]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const value = button.getAttribute("data-order");
+        if (value) tierInput.value = value;
+
+        orderForm.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start"
+        });
+
+        window.setTimeout(() => nickInput.focus({ preventScroll: true }), reduceMotion ? 0 : 420);
+      });
+    });
+
+    orderForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (errorEl) errorEl.textContent = "";
+      if (resultEl) resultEl.hidden = true;
+
+      const nick = nickInput.value.trim();
+      const contact = contactInput.value.trim();
+
+      if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) {
+        if (errorEl) errorEl.textContent = "Ник: 3–16 символов, латиница, цифры и подчёркивание.";
+        nickInput.focus();
+        return;
+      }
+
+      if (contact.length < 3) {
+        if (errorEl) errorEl.textContent = "Укажи Discord или почту — туда придёт ответ.";
+        contactInput.focus();
+        return;
+      }
+
+      if (!agreeInput.checked) {
+        if (errorEl) errorEl.textContent = "Подтверди возраст и согласие с правилами.";
+        agreeInput.focus();
+        return;
+      }
+
+      const text = [
+        "Заявка на привилегию · SMP CryzZiLA",
+        "Ранг: " + tierInput.value,
+        "Ник: " + nick,
+        "Контакт: " + contact
+      ].join("\n");
+
+      if (textEl) textEl.textContent = text;
+      if (resultEl) {
+        resultEl.hidden = false;
+        resultEl.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "nearest"
+        });
+      }
+      toast("Заявка готова — скопируй и отправь в Discord");
+    });
+
+    const copyOrder = $("[data-copy-order]");
+
+    if (copyOrder) {
+      copyOrder.addEventListener("click", async () => {
+        const ok = await copyText((textEl && textEl.textContent) || "");
+        toast(ok ? "Заявка скопирована" : "Не вышло скопировать — выдели текст вручную");
+      });
+    }
   }
 
   /* ---------- live status ---------- */

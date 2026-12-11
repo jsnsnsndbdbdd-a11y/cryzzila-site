@@ -1109,18 +1109,21 @@ svg {
   border-color: var(--line-2);
 }
 
-.tier--featured {
-  grid-column: span 6;
-  grid-row: span 2;
+.tier--rich {
+  grid-column: span 3;
+}
+
+.tier--premium {
+  grid-column: span 5;
   background: var(--panel-2);
   border-color: rgba(209, 122, 78, 0.28);
 }
 
-.tier--featured::before {
+.tier--premium::before {
   content: "";
   position: absolute;
-  top: -120px;
-  right: -120px;
+  top: -130px;
+  right: -130px;
   width: 340px;
   height: 340px;
   border-radius: 50%;
@@ -1129,7 +1132,7 @@ svg {
   pointer-events: none;
 }
 
-.tier--featured::after {
+.tier--premium::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1141,22 +1144,13 @@ svg {
   pointer-events: none;
 }
 
-.tier--featured > * {
+.tier--premium > * {
   position: relative;
   z-index: 1;
 }
 
-.tier--base {
-  grid-column: span 6;
-  background: var(--bg-soft);
-}
-
-.tier--limits {
-  grid-column: span 3;
-}
-
-.tier--how {
-  grid-column: span 3;
+.tier--legend {
+  grid-column: span 4;
   background: var(--bg-soft);
 }
 
@@ -1169,7 +1163,7 @@ svg {
   color: var(--dim);
 }
 
-.tier--featured .tier__tag {
+.tier--premium .tier__tag {
   color: var(--clay-2);
 }
 
@@ -1177,23 +1171,32 @@ svg {
   margin: 10px 0 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: clamp(23px, 2.6vw, 32px);
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
 
-.tier--base .tier__name,
-.tier--limits .tier__name,
-.tier--how .tier__name {
-  font-size: clamp(20px, 2vw, 24px);
+.tier__amount {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--dim);
 }
 
-.tier__tagline {
-  margin: 10px 0 0;
-  max-width: 44ch;
-  color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.55;
+.tier__amount span {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--clay-2);
+}
+
+.tier__amount small {
+  font-size: 12px;
+  color: var(--dim);
 }
 
 .perks {
@@ -1223,11 +1226,6 @@ svg {
   stroke-width: 2;
 }
 
-.perks--compact li {
-  color: var(--muted);
-  font-size: 13.5px;
-}
-
 .perks--neg .icon {
   color: var(--brick);
 }
@@ -1242,7 +1240,7 @@ svg {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 6px;
-  margin-top: 26px;
+  margin-top: 22px;
   padding: 10px 13px;
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -1268,34 +1266,7 @@ svg {
   display: grid;
   gap: 12px;
   margin-top: auto;
-  padding-top: 26px;
-}
-
-.tier__price {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 12px 0;
-  border-top: 1px dashed var(--line-2);
-  border-bottom: 1px dashed var(--line-2);
-}
-
-.tier__price-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-
-.tier__price-value {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--clay-2);
-  text-align: right;
+  padding-top: 24px;
 }
 
 .tier__note {
@@ -1305,58 +1276,184 @@ svg {
   color: var(--dim);
 }
 
-.buy-steps {
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
+/* ---------- registration ---------- */
+
+.register {
   display: grid;
-  gap: 10px;
-  counter-reset: none;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
 }
 
-.buy-steps li {
-  display: flex;
-  gap: 9px;
+.order {
+  grid-column: span 8;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--panel);
+  scroll-margin-top: 96px;
+}
+
+.register .tier--limits {
+  grid-column: span 4;
+}
+
+.order__title {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.order__lede {
+  margin: 10px 0 0;
+  max-width: 54ch;
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 13.5px;
+  line-height: 1.55;
 }
 
-.buy-steps__num {
+.order__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+.field__label {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--clay-2);
-  padding-top: 2px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.field__input {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: rgba(21, 18, 15, 0.6);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.3;
+  appearance: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.field__input::placeholder {
+  color: #7c7367;
+}
+
+.field__input:focus {
+  border-color: var(--clay);
+  background: rgba(21, 18, 15, 0.85);
+  outline: none;
+}
+
+select.field__input {
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d17a4e' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--clay);
   flex: none;
 }
 
-.tier__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 18px;
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  width: max-content;
-  transition: color 0.2s, border-color 0.2s;
+.order .btn {
+  margin-top: 18px;
 }
 
-.tier__link .icon {
-  width: 14px;
-  height: 14px;
-}
-
-.tier__link:hover {
+.order__error {
+  margin: 10px 0 0;
   color: var(--clay-2);
-  border-color: rgba(209, 122, 78, 0.5);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.order__error:empty {
+  display: none;
+}
+
+.order__result {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+
+.order__result-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.order__text {
+  margin: 10px 0 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(21, 18, 15, 0.7);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.order__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.order__actions .btn {
+  margin-top: 0;
+}
+
+.order__hint {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: var(--dim);
 }
 
 .shop__note {
-  max-width: 72ch;
+  max-width: 78ch;
   margin: 18px 0 0;
   padding: 14px 16px;
   border: 1px solid var(--line);
@@ -1546,22 +1643,26 @@ svg {
     grid-column: span 3;
   }
 
-  .shop__grid {
+  .shop__grid,
+  .register {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .tier--featured {
-    grid-column: span 6;
-    grid-row: auto;
-  }
-
-  .tier--base {
-    grid-column: span 6;
-  }
-
-  .tier--limits,
-  .tier--how {
+  .tier--rich,
+  .tier--premium {
     grid-column: span 3;
+  }
+
+  .tier--legend {
+    grid-column: span 6;
+  }
+
+  .order {
+    grid-column: span 6;
+  }
+
+  .register .tier--limits {
+    grid-column: span 6;
   }
 
   .section__head {
@@ -1601,6 +1702,10 @@ svg {
     grid-column: span 6;
   }
 
+  .order__grid {
+    grid-template-columns: 1fr;
+  }
+
   .footer__inner {
     grid-template-columns: 1fr;
   }
@@ -1620,10 +1725,10 @@ svg {
   }
 
   .tier,
-  .tier--featured,
-  .tier--base,
-  .tier--limits,
-  .tier--how {
+  .tier--rich,
+  .tier--premium,
+  .tier--legend,
+  .register .tier--limits {
     grid-column: 1 / -1;
   }
 
