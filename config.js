@@ -6,7 +6,7 @@ window.CRYZZILA = {
 
   // Ссылка-приглашение Discord: "https://discord.gg/xxxxxxx"
   // Пока пусто — кнопки покажут уведомление.
-  discordUrl: "",
+  discordUrl: "https://discord.gg/9hMByZSHX5",
 
   // Ссылка на магазин привилегий
   shopUrl: "",
