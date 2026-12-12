@@ -8,7 +8,7 @@
       name="description"
       content="Сезонный SMP на Java 1.21.11: защищённый спавн, экономика и дома. IP: msk.netrix.pw:15216."
     />
-    <meta name="theme-color" content="#f3ede2" />
+    <meta name="theme-color" content="#F3F0E6" />
     <meta name="color-scheme" content="light" />
     <meta name="robots" content="index, follow" />
 
@@ -24,13 +24,13 @@
 
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f3ede2'/%3E%3Cpath d='M12 18h40M12 32h26M12 46h34' stroke='%23b4431c' stroke-width='6'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3F0E6'/%3E%3Cpath d='M12 18h40M12 32h26M12 46h34' stroke='%23B83B1D' stroke-width='6'/%3E%3C/svg%3E"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -40,7 +40,7 @@
 
     <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       <symbol id="i-copy" viewBox="0 0 24 24">
-        <rect x="9" y="9" width="11" height="11" rx="1" />
+        <rect x="9" y="9" width="11" height="11" />
         <path d="M5 15V5a2 2 0 0 1 2-2h10" />
       </symbol>
       <symbol id="i-check" viewBox="0 0 24 24">
@@ -60,18 +60,16 @@
 
         <nav class="nav__links" aria-label="Основная навигация">
           <a href="#inside">Внутри</a>
-          <a href="#how">Вход</a>
+          <a href="#how">Как зайти</a>
           <a href="#shop">Магазин</a>
           <a href="#checkout">Оплата</a>
           <a href="#status">Онлайн</a>
         </nav>
 
-        <span class="nav__live" id="nav-live" title="Игроков онлайн">
-          <span class="dot" aria-hidden="true"></span>
-          <span id="nav-players">—</span>
-        </span>
-
-        <a class="nav__discord" data-link="discord" href="#">Discord</a>
+        <div class="nav__actions">
+          <a class="button button--outline button--sm" href="#how">Вход</a>
+          <a class="button button--solid button--sm" data-link="discord" href="#">Discord</a>
+        </div>
 
         <button
           class="nav__toggle"
@@ -87,11 +85,14 @@
 
       <div class="nav__mobile" id="nav-mobile">
         <a href="#inside">Внутри</a>
-        <a href="#how">Вход</a>
+        <a href="#how">Как зайти</a>
         <a href="#shop">Магазин</a>
         <a href="#checkout">Оплата</a>
         <a href="#status">Онлайн</a>
-        <a data-link="discord" href="#">Discord</a>
+        <div class="nav__mobile-actions">
+          <a class="button button--outline" href="#how">Вход</a>
+          <a class="button button--solid" data-link="discord" href="#">Discord</a>
+        </div>
       </div>
     </header>
 
@@ -100,7 +101,7 @@
         <div class="wrap">
           <div class="intro__grid">
             <div class="intro__lead">
-              <h1 id="intro-title">Строим. Торгуем.<br /><span>До нового сезона.</span></h1>
+              <h1 id="intro-title">Выживаем.<br />Строим.<br /><span>Вместе.</span></h1>
 
               <p class="intro__text">
                 Сезонный SMP на Java 1.21.11: защищённый спавн, экономика и дома.
@@ -135,10 +136,7 @@
                 <span id="players-online">—</span>
                 <span class="status__of">/</span>
                 <span id="players-max">—</span>
-                <span class="status__unit">игроков</span>
               </div>
-
-              <div class="status__bar" aria-hidden="true"><span id="players-meter"></span></div>
 
               <dl class="status__table">
                 <div><dt>Версия</dt><dd id="server-version">1.21.11</dd></div>
@@ -146,9 +144,6 @@
                 <div><dt>Режим</dt><dd>Survival</dd></div>
                 <div><dt>Обновлено</dt><dd id="status-updated">—</dd></div>
               </dl>
-
-              <p class="status__motd" id="status-motd">Подключаюсь к мониторингу…</p>
-              <p class="status__source">Данные mcsrvstat.us, обновление раз в минуту</p>
             </aside>
           </div>
         </div>
@@ -234,7 +229,7 @@
             <h2 id="shop-title">Привилегии</h2>
             <p class="section__lede">
               Три ранга на сезон. Косметика и удобные команды — без креатива, предметов
-              и преимущества в PvP. Оплата на сайте, ранг привязывается к нику.
+              и преимущества в PvP. Заявка через Discord, ранг привязывается к нику.
             </p>
           </div>
 
@@ -295,7 +290,7 @@
             <form class="order" id="order-form" novalidate>
               <h3 class="order__title">Оформить ранг</h3>
               <p class="order__lede" id="order-lede">
-                Выбери ранг и напиши ник — сайт откроет страницу оплаты. Пароль от аккаунта
+                Выбери ранг и напиши ник — сайт подготовит заявку. Пароль от аккаунта
                 вводить не нужно.
               </p>
 
@@ -387,9 +382,8 @@
           </div>
 
           <p class="section__note">
-            Оплата проходит на стороне донат-платформы: карта, СБП или кошелёк. Ранг
-            привязывается к нику и действует до конца сезона. Деньги идут на хостинг,
-            бэкапы и обновления.
+            Ранг привязывается к нику и действует до конца сезона. Деньги идут на
+            хостинг, бэкапы и обновления.
           </p>
         </div>
       </section>

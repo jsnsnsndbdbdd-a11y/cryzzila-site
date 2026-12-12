@@ -213,9 +213,10 @@
       }
     }
 
-    if (ledeEl && !Object.keys(TIERS).some(hasPay)) {
-      ledeEl.textContent =
-        "Заполни поля — сайт соберёт заявку. Отправишь её в Discord, там оплата и выдача ранга.";
+    if (ledeEl) {
+      ledeEl.textContent = Object.keys(TIERS).some(hasPay)
+        ? "Выбери ранг и напиши ник — сайт откроет страницу оплаты. Пароль от аккаунта вводить не нужно."
+        : "Заполни поля — сайт соберёт заявку. Отправишь её в Discord, там оплата и выдача ранга.";
     }
 
     syncMode();
@@ -339,22 +340,17 @@
 
   const els = {
     card: $("#status"),
-    live: $("#status-live"),
     label: $("#status-label"),
     online: $("#players-online"),
     max: $("#players-max"),
-    meter: $("#players-meter"),
     version: $("#server-version"),
-    updated: $("#status-updated"),
-    motd: $("#status-motd"),
-    navLive: $("#nav-live"),
-    navPlayers: $("#nav-players")
+    updated: $("#status-updated")
   };
 
   let lastFetch = 0;
 
   function setState(state) {
-    [els.card, els.navLive].forEach((el) => {
+    [els.card].forEach((el) => {
       if (!el) return;
       el.classList.remove("is-online", "is-offline", "is-error");
       if (state) el.classList.add(state);
@@ -374,10 +370,7 @@
       if (els.label) els.label.textContent = "нет данных";
       if (els.online) els.online.textContent = "—";
       if (els.max) els.max.textContent = "—";
-      if (els.meter) els.meter.style.width = "0%";
-      if (els.motd) els.motd.textContent = "Мониторинг не ответил. Проверь соединение и обнови страницу.";
       if (els.updated) els.updated.textContent = timeNow();
-      if (els.navPlayers) els.navPlayers.textContent = "—";
       return;
     }
 
@@ -386,27 +379,20 @@
       if (els.label) els.label.textContent = "офлайн";
       if (els.online) els.online.textContent = "0";
       if (els.max) els.max.textContent = String(data.max || 100);
-      if (els.meter) els.meter.style.width = "0%";
       if (els.version) els.version.textContent = cfg.version;
-      if (els.motd) els.motd.textContent = "Сервер сейчас выключен. Загляни позже или напиши в Discord.";
       if (els.updated) els.updated.textContent = timeNow();
-      if (els.navPlayers) els.navPlayers.textContent = "офлайн";
       return;
     }
 
     const online = Number.isFinite(data.online_players) ? data.online_players : 0;
     const max = Number.isFinite(data.max) && data.max > 0 ? data.max : 100;
-    const percent = Math.min(100, Math.round((online / max) * 100));
 
     setState("is-online");
     if (els.label) els.label.textContent = "онлайн";
     if (els.online) els.online.textContent = String(online);
     if (els.max) els.max.textContent = String(max);
-    if (els.meter) els.meter.style.width = percent + "%";
     if (els.version) els.version.textContent = data.version || cfg.version;
-    if (els.motd) els.motd.textContent = data.motd || "Сервер онлайн. Заходи.";
     if (els.updated) els.updated.textContent = timeNow();
-    if (els.navPlayers) els.navPlayers.textContent = online + "/" + max;
   }
 
   async function getJson(url, timeout = 9000) {
@@ -431,14 +417,12 @@
     if (!payload.online) return { online: false };
 
     const players = payload.players || {};
-    const motd = payload.motd && Array.isArray(payload.motd.clean) ? payload.motd.clean.join(" ") : "";
 
     return {
       online: true,
       online_players: Number(players.online) || 0,
       max: Number(players.max) || 0,
-      version: typeof payload.version === "string" ? payload.version : cfg.version,
-      motd: motd.trim()
+      version: typeof payload.version === "string" ? payload.version : cfg.version
     };
   }
 
@@ -447,15 +431,12 @@
     if (!payload.online) return { online: false };
 
     const players = payload.players || {};
-    const motd = payload.motd || {};
-    const clean = Array.isArray(motd.clean) ? motd.clean.join(" ") : motd.clean || "";
 
     return {
       online: true,
       online_players: Number(players.online) || 0,
       max: Number(players.max) || 0,
-      version: (payload.version && (payload.version.name_clean || payload.version.name_raw)) || cfg.version,
-      motd: String(clean).trim()
+      version: (payload.version && (payload.version.name_clean || payload.version.name_raw)) || cfg.version
     };
   }
 
