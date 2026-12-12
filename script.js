@@ -150,28 +150,9 @@
     });
   }
 
-  /* ---------- reveal on scroll ---------- */
+  /* ---------- checkout ---------- */
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    document.documentElement.classList.add("js");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-in");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    $$(".reveal").forEach((el) => observer.observe(el));
-  }
-
-  /* ---------- checkout ---------- */
 
   const TIERS = { rich: "Богач", premium: "Премиум", legend: "Легенда" };
 
