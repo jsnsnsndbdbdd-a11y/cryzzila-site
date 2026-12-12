@@ -18,7 +18,7 @@ cryzzila-site/
 
 ```js
 window.CRYZZILA = {
-  serverIp: "213.171.18.152:32913",
+  serverIp: "msk.netrix.pw:15216",
   version: "1.21.11",
   discordUrl: "https://discord.gg/9hMByZSHX5",
   checkout: {            // ссылки на товары донат-платформы
