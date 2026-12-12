@@ -3,34 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>pulse.smp — сезонный SMP на Java 1.21.11</title>
+    <title>pulse.smp — приватное выживание на Java 1.21.11</title>
     <meta
       name="description"
-      content="pulse.smp — сезонный SMP на Java 1.21.11. Защищённый спавн, живая экономика, дома и комьюнити. IP: msk.netrix.pw:15216."
+      content="pulse.smp — небольшой приватный SMP на Java 1.21.11. Спавн и торговля, ивенты от игроков, ванильные механики. IP: msk.netrix.pw:15216."
     />
-    <meta name="theme-color" content="#071324" />
+    <meta name="theme-color" content="#091526" />
     <meta name="color-scheme" content="dark" />
     <meta name="robots" content="index, follow" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:site_name" content="pulse.smp" />
-    <meta property="og:title" content="pulse.smp — сезонный SMP на Java 1.21.11" />
+    <meta property="og:title" content="pulse.smp — приватное выживание на Java 1.21.11" />
     <meta
       property="og:description"
-      content="Защищённый спавн, экономика и дома. Заходи: msk.netrix.pw:15216."
+      content="Спавн и торговля, ивенты от игроков, ванильные механики. Заходи: msk.netrix.pw:15216."
     />
     <meta name="twitter:card" content="summary" />
 
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338BDF8'/%3E%3Cstop offset='1' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23071324'/%3E%3Cpath d='M10 32h10l5-12 8 24 5-12h16' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091526'/%3E%3Cpath d='M10 34h11l5-13 8 26 5-13h15' fill='none' stroke='%2338BDF8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -56,49 +56,27 @@
         <path d="M21 12a8 8 0 0 1-8 8H4l2.4-3.2A8 8 0 1 1 21 12Z" />
         <path d="M8 11h8M8 15h5" />
       </symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24">
-        <path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 9.4 4.1-1.2 7-5 7-9.4V6l-7-3Z" />
-        <path d="m9 12 2 2 4-4" />
-      </symbol>
-      <symbol id="i-bolt" viewBox="0 0 24 24">
-        <path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z" />
-      </symbol>
-      <symbol id="i-users" viewBox="0 0 24 24">
-        <circle cx="9" cy="8" r="3.2" />
-        <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
-        <path d="M16 5.5a3 3 0 0 1 0 5.6M17 14.4a5 5 0 0 1 3.5 4.6" />
-      </symbol>
-      <symbol id="i-map" viewBox="0 0 24 24">
-        <path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Z" />
-        <path d="M9 4v13M15 6.5v13" />
-      </symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24">
-        <path d="M5 12h14M13 6l6 6-6 6" />
-      </symbol>
     </svg>
-
-    <div class="glow glow--one" aria-hidden="true"></div>
-    <div class="glow glow--two" aria-hidden="true"></div>
 
     <header class="nav" id="top">
       <div class="nav__inner">
-        <a class="wordmark" href="#top" aria-label="pulse.smp — наверх">
-          <span class="wordmark__mark" aria-hidden="true">
+        <a class="brand" href="#top" aria-label="pulse.smp — наверх">
+          <span class="brand__mark" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 2-5h9" /></svg>
           </span>
-          pulse<span class="wordmark__dot">.smp</span>
+          pulse<span class="brand__dot">.smp</span>
         </a>
 
         <nav class="nav__links" aria-label="Основная навигация">
-          <a href="#top">Главная</a>
-          <a href="#inside">О сервере</a>
-          <a href="#shop">Донат</a>
+          <a href="#server">Сервер</a>
+          <a href="#how">Как играть</a>
+          <a href="#pass">Проходка</a>
           <a href="#rules">Правила</a>
-          <a href="#how">Вики</a>
+          <a data-link="discord" href="#">Discord</a>
         </nav>
 
         <div class="nav__actions">
-          <a class="button button--solid button--sm" href="#how">Играть</a>
+          <a class="btn btn--primary btn--sm" href="#pass">Подать заявку</a>
         </div>
 
         <button
@@ -114,308 +92,834 @@
       </div>
 
       <div class="nav__mobile" id="nav-mobile">
-        <a href="#top">Главная</a>
-        <a href="#inside">О сервере</a>
-        <a href="#shop">Донат</a>
+        <a href="#server">Сервер</a>
+        <a href="#how">Как играть</a>
+        <a href="#pass">Проходка</a>
         <a href="#rules">Правила</a>
-        <a href="#how">Вики</a>
+        <a data-link="discord" href="#">Discord</a>
         <div class="nav__mobile-actions">
-          <a class="button button--solid" href="#how">Играть</a>
+          <a class="btn btn--primary" href="#pass">Подать заявку</a>
         </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="wrap">
-          <div class="hero__grid">
-            <div class="hero__lead">
-              <span class="eyebrow">
-                <span class="dot" aria-hidden="true"></span>
-                Сезон 1 · открыт
-              </span>
+      <section class="hero">
+        <div class="wrap hero__grid">
+          <div class="hero__copy">
+            <h1>Приватный сервер<br />без лишней суеты</h1>
 
-              <h1 id="hero-title">
-                Новый сезон.<br />
-                Чистый старт.<br />
-                <span class="text-gradient">Твоя история.</span>
-              </h1>
+            <p class="hero__text">
+              Строим, торгуем и выбираемся на ивенты — без гриферов,
+              обязательных модов и шума больших серверов. Заходи, осмотрись,
+              оставайся, если понравится.
+            </p>
 
-              <p class="hero__text">
-                pulse.smp — сезонный SMP на Java 1.21.11. Защищённый спавн, живая
-                экономика, дома и комьюнити, которое не бросает на полпути.
-              </p>
-
-              <div class="hero__actions">
-                <a class="button button--solid" data-link="discord" href="#">
-                  <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg>
-                  Discord
-                </a>
-                <a class="button button--outline" href="#how">
-                  Как начать
-                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
-                </a>
+            <div class="ipbar">
+              <div class="ipbar__info">
+                <span class="ipbar__label">IP сервера</span>
+                <code data-ip>msk.netrix.pw:15216</code>
               </div>
+              <button class="ipbar__copy" type="button" data-copy aria-label="Скопировать IP">
+                <svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy" /></svg>
+                <svg class="icon icon--check" aria-hidden="true"><use href="#i-check" /></svg>
+                <span>Скопировать</span>
+              </button>
             </div>
 
-            <div class="hero__panel">
-              <div class="ipcard">
-                <div class="ipcard__head">
-                  <span class="ipcard__label">IP сервера</span>
-                  <span class="ipcard__badge">Java <span data-version>1.21.11</span></span>
-                </div>
-                <div class="ipcard__row">
-                  <code data-ip>msk.netrix.pw:15216</code>
-                  <button class="ipcard__copy" type="button" data-copy aria-label="Скопировать IP">
-                    <svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy" /></svg>
-                    <svg class="icon icon--check" aria-hidden="true"><use href="#i-check" /></svg>
-                    <span class="ipcard__copy-text">Скопировать</span>
-                  </button>
-                </div>
-              </div>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#pass">Купить проходку</a>
+              <a class="btn btn--dark" data-link="discord" href="#">
+                <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg>
+                Discord
+              </a>
+            </div>
 
-              <aside class="live" id="status" aria-live="polite" aria-label="Статус сервера">
-                <div class="live__head">
-                  <span class="live__title">Сейчас на сервере</span>
-                  <span class="live__state" id="status-live">
-                    <span class="dot" aria-hidden="true"></span>
-                    <span id="status-label">Проверяю…</span>
-                  </span>
-                </div>
+            <p class="hero__note">Java <span data-version>1.21.11</span> · регистрация на спавне · без модов</p>
+          </div>
 
-                <div class="live__count">
-                  <span id="players-online">—</span>
-                  <span class="live__sep">/</span>
-                  <span class="live__max" id="players-max">—</span>
-                </div>
+          <div class="hero__art">
+            <svg
+              class="hero__scene"
+              viewBox="0 0 760 540"
+              role="img"
+              aria-label="Ночной спавн сервера: остров с домом, башней, деревьями и пристанью в синих тонах"
+            >
+              <defs>
+                <linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#10325a" />
+                  <stop offset="0.55" stop-color="#0a2038" />
+                  <stop offset="1" stop-color="#081828" />
+                </linearGradient>
+                <linearGradient id="h-water" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0c2c4b" />
+                  <stop offset="1" stop-color="#071726" />
+                </linearGradient>
+                <linearGradient id="h-beam" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#38bdf8" stop-opacity="0.55" />
+                  <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+                </linearGradient>
+                <radialGradient id="h-moon">
+                  <stop offset="0" stop-color="#dff4ff" />
+                  <stop offset="0.65" stop-color="#9fdcff" />
+                  <stop offset="1" stop-color="#6bb8e8" />
+                </radialGradient>
+                <radialGradient id="h-vig">
+                  <stop offset="0.55" stop-color="#000" stop-opacity="0" />
+                  <stop offset="1" stop-color="#03101d" stop-opacity="0.55" />
+                </radialGradient>
+              </defs>
 
-                <dl class="live__meta">
-                  <div><dt>Версия</dt><dd id="server-version">1.21.11</dd></div>
-                  <div><dt>Обновлено</dt><dd id="status-updated">—</dd></div>
-                </dl>
-              </aside>
+              <rect width="760" height="540" fill="url(#h-sky)" />
+
+              <g fill="#bfe9ff">
+                <circle cx="80" cy="64" r="2" />
+                <circle cx="148" cy="102" r="1.6" />
+                <circle cx="238" cy="52" r="1.8" />
+                <circle cx="330" cy="88" r="1.5" />
+                <circle cx="410" cy="44" r="2" />
+                <circle cx="498" cy="96" r="1.4" />
+                <circle cx="676" cy="42" r="1.8" />
+                <circle cx="712" cy="128" r="1.5" />
+                <circle cx="36" cy="150" r="1.4" />
+                <circle cx="556" cy="58" r="1.3" />
+                <circle cx="286" cy="140" r="1.2" />
+              </g>
+
+              <circle cx="612" cy="112" r="92" fill="#38bdf8" opacity="0.12" />
+              <circle cx="612" cy="112" r="58" fill="#38bdf8" opacity="0.12" />
+              <circle cx="612" cy="112" r="38" fill="url(#h-moon)" />
+              <g fill="#8ecdec" opacity="0.7">
+                <rect x="596" y="96" width="13" height="11" rx="2" />
+                <rect x="618" y="108" width="9" height="8" rx="2" />
+                <rect x="604" y="122" width="7" height="6" rx="1.5" />
+              </g>
+
+              <g fill="#163c62" opacity="0.85">
+                <rect x="64" y="112" width="128" height="12" rx="3" />
+                <rect x="92" y="124" width="148" height="12" rx="3" />
+                <rect x="54" y="136" width="88" height="10" rx="3" />
+                <rect x="468" y="158" width="118" height="11" rx="3" />
+                <rect x="498" y="169" width="140" height="11" rx="3" />
+              </g>
+
+              <path
+                d="M0 360 78 268l64 54 76-96 82 96 78-64 92 78 88-68 104 84 98-54v242H0Z"
+                fill="#0b2036"
+              />
+              <path
+                d="M0 392 96 306l70 62 92-84 84 88 86-52 92 72 104-62 136 82v128H0Z"
+                fill="#0e2946"
+              />
+              <g fill="#123959">
+                <path d="M120 392v-52l24-38 24 38v52Z" />
+                <path d="M520 398v-44l20-32 20 32v44Z" />
+                <path d="M650 384v-34l16-26 16 26v34Z" />
+              </g>
+
+              <rect y="398" width="760" height="142" fill="url(#h-water)" />
+              <g fill="#1d9bf0" opacity="0.16">
+                <rect x="80" y="424" width="94" height="4" rx="2" />
+                <rect x="220" y="454" width="130" height="4" rx="2" />
+                <rect x="500" y="430" width="118" height="4" rx="2" />
+                <rect x="590" y="472" width="92" height="4" rx="2" />
+                <rect x="140" y="492" width="150" height="4" rx="2" />
+                <rect x="400" y="508" width="110" height="4" rx="2" />
+              </g>
+
+              <path
+                d="M72 368v82l26 32 52 30h240l52-30 26-32v-82Z"
+                fill="#0b2138"
+              />
+              <rect x="64" y="346" width="420" height="22" fill="#2b8494" />
+              <rect x="64" y="346" width="420" height="5" fill="#4dc4d4" />
+              <rect x="64" y="368" width="420" height="34" fill="#173b5d" />
+              <rect x="64" y="402" width="420" height="48" fill="#112c49" />
+              <g fill="#0d2540">
+                <rect x="64" y="402" width="420" height="4" />
+                <rect x="64" y="430" width="420" height="4" />
+                <rect x="120" y="368" width="4" height="82" />
+                <rect x="236" y="368" width="4" height="82" />
+                <rect x="352" y="368" width="4" height="82" />
+              </g>
+
+              <g>
+                <rect x="238" y="286" width="96" height="60" fill="#1a4468" />
+                <rect x="326" y="286" width="8" height="60" fill="#123756" />
+                <path d="M224 290l62-46 62 46Z" fill="#0d2a48" />
+                <rect x="266" y="268" width="14" height="18" fill="#0d2a48" />
+                <rect x="254" y="302" width="22" height="20" fill="#38bdf8" />
+                <rect x="258" y="306" width="7" height="7" fill="#bdeaff" />
+                <rect x="252" y="334" width="26" height="12" fill="#0b2136" />
+                <rect x="300" y="312" width="20" height="34" fill="#0b2136" />
+                <rect x="304" y="316" width="12" height="7" fill="#1d9bf0" />
+                <rect x="226" y="346" width="116" height="9" fill="#123756" />
+              </g>
+
+              <g>
+                <rect x="128" y="258" width="48" height="88" fill="#173e62" />
+                <rect x="168" y="258" width="8" height="88" fill="#11324f" />
+                <path d="M120 262l32-34 32 34Z" fill="#0c2845" />
+                <rect x="146" y="286" width="14" height="18" fill="#38bdf8" />
+                <rect x="150" y="290" width="5" height="6" fill="#c8efff" />
+                <rect x="138" y="322" width="26" height="24" fill="#0b2136" />
+                <rect x="122" y="346" width="60" height="8" fill="#123756" />
+              </g>
+
+              <g>
+                <rect x="356" y="296" width="12" height="50" fill="#123049" />
+                <rect x="330" y="262" width="66" height="16" fill="#1d6b7d" />
+                <rect x="322" y="278" width="82" height="18" fill="#258396" />
+                <rect x="338" y="296" width="50" height="14" fill="#2fa0b2" />
+              </g>
+              <g>
+                <rect x="103" y="300" width="10" height="46" fill="#123049" />
+                <rect x="86" y="278" width="46" height="14" fill="#1d6b7d" />
+                <rect x="80" y="292" width="58" height="15" fill="#258396" />
+              </g>
+              <g>
+                <rect x="432" y="318" width="9" height="28" fill="#123049" />
+                <rect x="418" y="298" width="38" height="12" fill="#258396" />
+                <rect x="414" y="310" width="46" height="12" fill="#2fa0b2" />
+              </g>
+
+              <rect x="410" y="352" width="26" height="72" fill="#1d9bf0" opacity="0.55" />
+              <rect x="418" y="352" width="6" height="72" fill="#bfe9ff" opacity="0.6" />
+              <rect x="430" y="352" width="4" height="58" fill="#38bdf8" opacity="0.7" />
+
+              <g fill="#2a5878">
+                <rect x="318" y="352" width="26" height="7" />
+                <rect x="344" y="352" width="26" height="7" />
+                <rect x="370" y="352" width="26" height="7" />
+                <rect x="396" y="352" width="26" height="7" />
+              </g>
+              <g fill="#0d2743">
+                <rect x="330" y="359" width="5" height="26" />
+                <rect x="362" y="359" width="5" height="26" />
+                <rect x="394" y="359" width="5" height="26" />
+              </g>
+
+              <g>
+                <path d="M502 426l44-10 34 10-2 14-38 8-36-8Z" fill="#15395b" />
+                <path d="M508 420l38-8 32 8-2 6-36 7-32-6Z" fill="#245a80" />
+                <rect x="534" y="398" width="4" height="24" fill="#1b4669" />
+              </g>
+
+              <g>
+                <rect x="196" y="326" width="4" height="22" fill="#0d2a48" />
+                <rect x="190" y="318" width="15" height="9" fill="#38bdf8" />
+                <circle cx="198" cy="320" r="9" fill="#38bdf8" opacity="0.18" />
+                <rect x="444" y="330" width="4" height="18" fill="#0d2a48" />
+                <rect x="438" y="322" width="15" height="9" fill="#38bdf8" />
+                <circle cx="446" cy="324" r="9" fill="#38bdf8" opacity="0.18" />
+              </g>
+
+              <g fill="#17395b">
+                <rect x="168" y="334" width="20" height="14" rx="2" />
+                <rect x="172" y="330" width="20" height="14" rx="2" />
+                <rect x="350" y="336" width="18" height="12" rx="2" />
+              </g>
+              <g fill="#2f6b8e">
+                <rect x="172" y="336" width="20" height="4" />
+                <rect x="354" y="338" width="18" height="4" />
+              </g>
+
+              <g fill="#bfe9ff" opacity="0.8">
+                <circle cx="238" cy="222" r="2" />
+                <circle cx="286" cy="246" r="1.6" />
+                <circle cx="458" cy="260" r="2" />
+                <circle cx="360" cy="210" r="1.5" />
+                <circle cx="520" cy="210" r="1.8" />
+              </g>
+
+              <path d="M0 506l72-22 58 26 44-14 44 34H0Z" fill="#06131f" />
+              <path d="M760 498l-66-18-52 30-40-12-30 42h188Z" fill="#06131f" />
+              <rect width="760" height="540" fill="url(#h-vig)" />
+            </svg>
+
+            <div class="hero__online" id="status" aria-live="polite" aria-label="Статус сервера">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="hero__online-label" id="status-label">онлайн</span>
+              <strong><span id="players-online">—</span> / <span id="players-max">—</span></strong>
             </div>
           </div>
         </div>
       </section>
-      <section class="section" id="inside" aria-labelledby="inside-title">
+      <section class="section" id="server">
         <div class="wrap">
           <div class="section__head">
-            <span class="section__tag">О сервере</span>
-            <h2 id="inside-title">Почему здесь остаются</h2>
-            <p class="section__lede">
-              Никакой витрины механик. Только то, что реально влияет на игру каждый вечер.
+            <h2>Как устроен сервер</h2>
+            <p>
+              Без десятка валют и рейтингов. Есть общий спавн, торговля между
+              игроками и место, где можно собраться всем вместе.
             </p>
           </div>
 
-          <div class="features">
-            <article class="feature">
-              <span class="feature__icon">
-                <svg class="icon" aria-hidden="true"><use href="#i-map" /></svg>
-              </span>
-              <h3>Честный сезон</h3>
-              <p>
-                Один сезон — одна карта. В конце вайп и чистый старт: прогресс
-                обнуляется, правила и экономика остаются.
-              </p>
+          <div class="world">
+            <article class="world__card world__card--spawn">
+              <div class="world__art">
+                <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Торговая площадь спавна с лавками и маяком">
+                  <defs>
+                    <linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#123a63" />
+                      <stop offset="1" stop-color="#0a1d33" />
+                    </linearGradient>
+                    <linearGradient id="s-beam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.5" />
+                      <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+
+                  <rect width="640" height="360" fill="url(#s-sky)" />
+                  <g fill="#c8efff">
+                    <circle cx="64" cy="54" r="1.8" />
+                    <circle cx="150" cy="34" r="1.4" />
+                    <circle cx="242" cy="66" r="1.6" />
+                    <circle cx="420" cy="42" r="1.4" />
+                    <circle cx="560" cy="82" r="1.6" />
+                    <circle cx="596" cy="32" r="1.3" />
+                  </g>
+                  <circle cx="520" cy="86" r="30" fill="#38bdf8" opacity="0.12" />
+                  <circle cx="520" cy="86" r="18" fill="#bfe9ff" />
+
+                  <path d="M0 236l90-58 64 42 82-64 74 72 70-40 90 58 78-36 92 52v100H0Z" fill="#0c2846" />
+                  <path d="M0 268l86-38 70 32 88-44 82 46 84-30 92 40 78-26 90 34v78H0Z" fill="#103355" />
+
+                  <rect x="298" y="8" width="24" height="224" fill="url(#s-beam)" />
+                  <rect x="306" y="8" width="8" height="224" fill="#bfe9ff" opacity="0.5" />
+
+                  <rect y="268" width="640" height="92" fill="#183f5f" />
+                  <rect y="268" width="640" height="8" fill="#2f8ea0" />
+                  <rect y="276" width="640" height="22" fill="#1b4a6c" />
+                  <g fill="#123a58">
+                    <rect x="0" y="298" width="640" height="3" />
+                    <rect x="80" y="276" width="3" height="84" />
+                    <rect x="240" y="276" width="3" height="84" />
+                    <rect x="400" y="276" width="3" height="84" />
+                    <rect x="560" y="276" width="3" height="84" />
+                  </g>
+
+                  <g>
+                    <rect x="280" y="250" width="60" height="18" fill="#153b5c" />
+                    <rect x="290" y="232" width="40" height="18" fill="#1d5a7e" />
+                    <rect x="300" y="214" width="20" height="18" fill="#38bdf8" />
+                    <circle cx="310" cy="212" r="18" fill="#38bdf8" opacity="0.18" />
+                  </g>
+
+                  <g>
+                    <rect x="96" y="196" width="8" height="72" fill="#0d2b47" />
+                    <rect x="216" y="196" width="8" height="72" fill="#0d2b47" />
+                    <rect x="96" y="228" width="128" height="10" fill="#24577a" />
+                    <rect x="96" y="238" width="128" height="30" fill="#153b5c" />
+                    <g>
+                      <rect x="92" y="182" width="16" height="16" fill="#1d9bf0" />
+                      <rect x="108" y="182" width="16" height="16" fill="#e8f6ff" />
+                      <rect x="124" y="182" width="16" height="16" fill="#1d9bf0" />
+                      <rect x="140" y="182" width="16" height="16" fill="#e8f6ff" />
+                      <rect x="156" y="182" width="16" height="16" fill="#1d9bf0" />
+                      <rect x="172" y="182" width="16" height="16" fill="#e8f6ff" />
+                      <rect x="188" y="182" width="16" height="16" fill="#1d9bf0" />
+                      <rect x="204" y="182" width="16" height="16" fill="#e8f6ff" />
+                    </g>
+                    <rect x="104" y="246" width="16" height="12" fill="#38bdf8" opacity="0.8" />
+                    <rect x="164" y="246" width="16" height="12" fill="#38bdf8" opacity="0.8" />
+                    <rect x="112" y="258" width="20" height="10" fill="#0b243c" />
+                    <rect x="156" y="258" width="20" height="10" fill="#0b243c" />
+                  </g>
+
+                  <g>
+                    <rect x="404" y="204" width="8" height="64" fill="#0d2b47" />
+                    <rect x="500" y="204" width="8" height="64" fill="#0d2b47" />
+                    <rect x="404" y="234" width="104" height="9" fill="#24577a" />
+                    <rect x="404" y="243" width="104" height="26" fill="#153b5c" />
+                    <g>
+                      <rect x="400" y="190" width="15" height="15" fill="#e8f6ff" />
+                      <rect x="415" y="190" width="15" height="15" fill="#1d9bf0" />
+                      <rect x="430" y="190" width="15" height="15" fill="#e8f6ff" />
+                      <rect x="445" y="190" width="15" height="15" fill="#1d9bf0" />
+                      <rect x="460" y="190" width="15" height="15" fill="#e8f6ff" />
+                      <rect x="475" y="190" width="15" height="15" fill="#1d9bf0" />
+                      <rect x="490" y="190" width="15" height="15" fill="#e8f6ff" />
+                    </g>
+                    <rect x="418" y="250" width="20" height="9" fill="#0b243c" />
+                    <rect x="470" y="250" width="20" height="9" fill="#0b243c" />
+                  </g>
+
+                  <g>
+                    <rect x="250" y="292" width="34" height="7" fill="#34688c" />
+                    <rect x="258" y="299" width="34" height="7" fill="#2a5b7d" />
+                    <rect x="268" y="306" width="34" height="7" fill="#34688c" />
+                    <rect x="300" y="313" width="34" height="7" fill="#2a5b7d" />
+                    <rect x="330" y="306" width="34" height="7" fill="#34688c" />
+                    <rect x="346" y="299" width="34" height="7" fill="#2a5b7d" />
+                  </g>
+
+                  <g>
+                    <rect x="62" y="252" width="12" height="18" fill="#123a58" />
+                    <rect x="54" y="230" width="30" height="12" fill="#1b6a7b" />
+                    <rect x="48" y="242" width="42" height="12" fill="#258396" />
+                    <rect x="566" y="244" width="10" height="26" fill="#123a58" />
+                    <rect x="552" y="224" width="38" height="10" fill="#1b6a7b" />
+                    <rect x="546" y="234" width="50" height="12" fill="#258396" />
+                  </g>
+
+                  <g>
+                    <rect x="374" y="270" width="4" height="20" fill="#0d2a48" />
+                    <rect x="368" y="262" width="15" height="9" fill="#38bdf8" />
+                    <circle cx="375" cy="264" r="9" fill="#38bdf8" opacity="0.18" />
+                    <rect x="232" y="276" width="4" height="18" fill="#0d2a48" />
+                    <rect x="226" y="268" width="15" height="9" fill="#38bdf8" />
+                    <circle cx="233" cy="270" r="9" fill="#38bdf8" opacity="0.18" />
+                  </g>
+
+                  <g>
+                    <rect x="330" y="246" width="9" height="9" fill="#d9f2ff" />
+                    <rect x="329" y="255" width="11" height="13" fill="#1d9bf0" />
+                    <rect x="330" y="268" width="4" height="8" fill="#0c2846" />
+                    <rect x="336" y="268" width="4" height="8" fill="#0c2846" />
+                    <rect x="356" y="254" width="9" height="9" fill="#d9f2ff" />
+                    <rect x="355" y="263" width="11" height="13" fill="#123a58" />
+                    <rect x="356" y="276" width="4" height="8" fill="#0b243c" />
+                    <rect x="362" y="276" width="4" height="8" fill="#0b243c" />
+                    <rect x="238" y="258" width="9" height="9" fill="#d9f2ff" />
+                    <rect x="237" y="267" width="11" height="13" fill="#258396" />
+                    <rect x="238" y="280" width="4" height="8" fill="#0b243c" />
+                    <rect x="244" y="280" width="4" height="8" fill="#0b243c" />
+                  </g>
+
+                  <g fill="#17395b">
+                    <rect x="500" y="272" width="18" height="12" rx="2" />
+                    <rect x="504" y="268" width="18" height="12" rx="2" />
+                    <rect x="120" y="268" width="16" height="12" rx="2" />
+                  </g>
+                  <g fill="#2f6b8e">
+                    <rect x="504" y="270" width="18" height="4" />
+                    <rect x="124" y="270" width="16" height="4" />
+                  </g>
+
+                  <rect y="336" width="640" height="24" fill="#0a1f34" />
+                </svg>
+              </div>
+              <div class="world__body">
+                <h3>Спавн и торговая зона</h3>
+                <p>
+                  Точка входа и общий рынок: склад, лавки игроков и доска
+                  объявлений. Цену и обмен можно обсудить на месте, без долгой
+                  переписки в Discord.
+                </p>
+              </div>
             </article>
 
-            <article class="feature">
-              <span class="feature__icon">
-                <svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg>
-              </span>
-              <h3>Стабильный TPS</h3>
-              <p>
-                Paper 1.21.11 и оптимизации. Лаги чиним, а не ждём следующего
-                рестарта по расписанию.
-              </p>
-            </article>
+            <article class="world__card world__card--events">
+              <div class="world__art">
+                <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ночная арена с фейерверками и игроками">
+                  <defs>
+                    <linearGradient id="e-sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#0e2b4c" />
+                      <stop offset="1" stop-color="#091a2d" />
+                    </linearGradient>
+                  </defs>
 
-            <article class="feature">
-              <span class="feature__icon">
-                <svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg>
-              </span>
-              <h3>Спавн под защитой</h3>
-              <p>
-                Центр карты закрыт для чужих: ни сломать, ни поджечь, ни открыть
-                сундук. Дальше — твоя стройка и твои границы.
-              </p>
-            </article>
+                  <rect width="640" height="360" fill="url(#e-sky)" />
+                  <g fill="#c8efff">
+                    <circle cx="70" cy="46" r="1.6" />
+                    <circle cx="190" cy="28" r="1.3" />
+                    <circle cx="330" cy="52" r="1.5" />
+                    <circle cx="452" cy="26" r="1.4" />
+                    <circle cx="588" cy="66" r="1.7" />
+                    <circle cx="544" cy="120" r="1.2" />
+                  </g>
 
-            <article class="feature">
-              <span class="feature__icon">
-                <svg class="icon" aria-hidden="true"><use href="#i-users" /></svg>
-              </span>
-              <h3>Свои люди</h3>
-              <p>
-                Чат с радиусом, общие проекты и Discord для заявок. Споры решают
-                админы, а не толпа в комментариях.
-              </p>
+                  <g stroke="#38bdf8" stroke-width="3" stroke-linecap="round" opacity="0.85">
+                    <path d="M120 132V82M120 132l32-42M120 132l44 6M120 132l-34-38M120 132l-46 2" />
+                  </g>
+                  <g fill="#38bdf8">
+                    <circle cx="120" cy="72" r="4" />
+                    <circle cx="158" cy="80" r="3" />
+                    <circle cx="172" cy="140" r="3" />
+                    <circle cx="120" cy="132" r="4" />
+                    <circle cx="80" cy="86" r="3" />
+                    <circle cx="70" cy="136" r="3" />
+                  </g>
+
+                  <g stroke="#e8f6ff" stroke-width="3" stroke-linecap="round" opacity="0.9">
+                    <path d="M500 108V58M500 108l30-40M500 108l42 8M500 108l-32-36M500 108l-44 6" />
+                  </g>
+                  <g fill="#e8f6ff">
+                    <circle cx="500" cy="48" r="4" />
+                    <circle cx="536" cy="56" r="3" />
+                    <circle cx="548" cy="118" r="3" />
+                    <circle cx="500" cy="108" r="4" />
+                    <circle cx="462" cy="60" r="3" />
+                    <circle cx="450" cy="116" r="3" />
+                  </g>
+
+                  <g stroke="#1d9bf0" stroke-width="3" stroke-linecap="round" opacity="0.75">
+                    <path d="M310 96V62M310 96l22-26M310 96l28 6M310 96l-24-24M310 96l-30 4" />
+                  </g>
+                  <g fill="#1d9bf0">
+                    <circle cx="310" cy="54" r="3.5" />
+                    <circle cx="338" cy="64" r="2.6" />
+                    <circle cx="342" cy="104" r="2.6" />
+                    <circle cx="310" cy="96" r="3.5" />
+                    <circle cx="280" cy="66" r="2.6" />
+                    <circle cx="274" cy="102" r="2.6" />
+                  </g>
+
+                  <g fill="#0b2036">
+                    <rect x="0" y="216" width="640" height="18" />
+                    <rect x="56" y="196" width="528" height="20" fill="#103355" />
+                    <rect x="94" y="176" width="452" height="20" fill="#0e2c4a" />
+                    <rect x="132" y="156" width="376" height="20" fill="#103355" />
+                  </g>
+
+                  <g>
+                    <rect x="84" y="150" width="16" height="66" fill="#123a58" />
+                    <rect x="84" y="150" width="16" height="18" fill="#1d9bf0" />
+                    <rect x="84" y="168" width="16" height="12" fill="#e8f6ff" />
+                    <rect x="84" y="180" width="16" height="36" fill="#1d9bf0" />
+                    <rect x="540" y="150" width="16" height="66" fill="#123a58" />
+                    <rect x="540" y="150" width="16" height="18" fill="#1d9bf0" />
+                    <rect x="540" y="168" width="16" height="12" fill="#e8f6ff" />
+                    <rect x="540" y="180" width="16" height="36" fill="#1d9bf0" />
+                  </g>
+
+                  <rect y="234" width="640" height="126" fill="#153b5b" />
+                  <rect y="234" width="640" height="7" fill="#2b8294" />
+                  <g fill="#1b4a6c">
+                    <rect x="0" y="272" width="640" height="3" />
+                    <rect x="0" y="312" width="640" height="3" />
+                    <rect x="120" y="241" width="3" height="119" />
+                    <rect x="320" y="241" width="3" height="119" />
+                    <rect x="514" y="241" width="3" height="119" />
+                  </g>
+
+                  <g>
+                    <rect x="292" y="212" width="56" height="26" fill="#153b5c" />
+                    <rect x="280" y="238" width="80" height="12" fill="#10304e" />
+                    <rect x="302" y="192" width="36" height="20" fill="#1d5a7e" />
+                    <rect x="310" y="176" width="20" height="16" fill="#38bdf8" />
+                    <circle cx="320" cy="176" r="22" fill="#38bdf8" opacity="0.18" />
+                  </g>
+
+                  <g>
+                    <rect x="196" y="246" width="10" height="10" fill="#e8f6ff" />
+                    <rect x="195" y="256" width="12" height="16" fill="#1d9bf0" />
+                    <rect x="196" y="272" width="5" height="10" fill="#0b243c" />
+                    <rect x="203" y="272" width="5" height="10" fill="#0b243c" />
+                    <rect x="184" y="262" width="10" height="10" fill="#d9f2ff" />
+                    <rect x="183" y="272" width="12" height="15" fill="#123a58" />
+                    <rect x="184" y="287" width="5" height="9" fill="#0b243c" />
+                    <rect x="191" y="287" width="5" height="9" fill="#0b243c" />
+                    <rect x="228" y="250" width="10" height="10" fill="#d9f2ff" />
+                    <rect x="227" y="260" width="12" height="16" fill="#258396" />
+                    <rect x="228" y="276" width="5" height="10" fill="#0b243c" />
+                    <rect x="235" y="276" width="5" height="10" fill="#0b243c" />
+                    <rect x="404" y="248" width="10" height="10" fill="#e8f6ff" />
+                    <rect x="403" y="258" width="12" height="16" fill="#1d9bf0" />
+                    <rect x="404" y="274" width="5" height="10" fill="#0b243c" />
+                    <rect x="411" y="274" width="5" height="10" fill="#0b243c" />
+                    <rect x="432" y="254" width="10" height="10" fill="#d9f2ff" />
+                    <rect x="431" y="264" width="12" height="15" fill="#123a58" />
+                    <rect x="432" y="279" width="5" height="9" fill="#0b243c" />
+                    <rect x="439" y="279" width="5" height="9" fill="#0b243c" />
+                    <rect x="252" y="256" width="10" height="10" fill="#d9f2ff" />
+                    <rect x="251" y="266" width="12" height="14" fill="#2f6b8e" />
+                    <rect x="252" y="280" width="5" height="8" fill="#0b243c" />
+                    <rect x="259" y="280" width="5" height="8" fill="#0b243c" />
+                    <rect x="368" y="258" width="10" height="10" fill="#e8f6ff" />
+                    <rect x="367" y="268" width="12" height="14" fill="#258396" />
+                    <rect x="368" y="282" width="5" height="8" fill="#0b243c" />
+                    <rect x="375" y="282" width="5" height="8" fill="#0b243c" />
+                  </g>
+
+                  <g>
+                    <rect x="146" y="240" width="4" height="24" fill="#0d2a48" />
+                    <rect x="140" y="232" width="15" height="9" fill="#38bdf8" />
+                    <circle cx="147" cy="234" r="10" fill="#38bdf8" opacity="0.2" />
+                    <rect x="484" y="240" width="4" height="24" fill="#0d2a48" />
+                    <rect x="478" y="232" width="15" height="9" fill="#38bdf8" />
+                    <circle cx="485" cy="234" r="10" fill="#38bdf8" opacity="0.2" />
+                  </g>
+
+                  <g fill="#38bdf8" opacity="0.85">
+                    <rect x="86" y="52" width="5" height="5" transform="rotate(18 86 52)" />
+                    <rect x="204" y="118" width="5" height="5" transform="rotate(36 204 118)" />
+                    <rect x="274" y="36" width="5" height="5" transform="rotate(12 274 36)" />
+                    <rect x="356" y="80" width="5" height="5" transform="rotate(28 356 80)" />
+                    <rect x="420" y="42" width="5" height="5" transform="rotate(8 420 42)" />
+                    <rect x="560" y="156" width="5" height="5" transform="rotate(32 560 156)" />
+                    <rect x="60" y="180" width="5" height="5" transform="rotate(20 60 180)" />
+                    <rect x="600" y="196" width="5" height="5" transform="rotate(14 600 196)" />
+                  </g>
+
+                  <rect y="338" width="640" height="22" fill="#081a2c" />
+                </svg>
+              </div>
+              <div class="world__body">
+                <h3>Ивенты от игроков</h3>
+                <p>
+                  Арены, стройки и импровизированные турниры. Идеи приносят сами
+                  игроки — мы помогаем с площадкой и призами, но не ставим
+                  расписание на каждый вечер.
+                </p>
+              </div>
+            </article>
+            <article class="world__card world__card--vanilla">
+              <div class="world__art">
+                <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ванильная ферма с ветряной мельницей, полями и вагонеткой">
+                  <defs>
+                    <linearGradient id="v-sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#12405f" />
+                      <stop offset="1" stop-color="#0a1d32" />
+                    </linearGradient>
+                    <linearGradient id="v-water" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#1d9bf0" stop-opacity="0.6" />
+                      <stop offset="1" stop-color="#38bdf8" stop-opacity="0.25" />
+                    </linearGradient>
+                  </defs>
+
+                  <rect width="640" height="360" fill="url(#v-sky)" />
+                  <g fill="#c8efff">
+                    <circle cx="56" cy="44" r="1.5" />
+                    <circle cx="144" cy="66" r="1.3" />
+                    <circle cx="262" cy="32" r="1.6" />
+                    <circle cx="382" cy="58" r="1.3" />
+                    <circle cx="594" cy="38" r="1.5" />
+                  </g>
+                  <circle cx="544" cy="70" r="26" fill="#38bdf8" opacity="0.12" />
+                  <circle cx="544" cy="70" r="15" fill="#bfe9ff" />
+
+                  <path d="M0 200l84-44 70 34 82-50 78 52 80-34 94 44 82-28 70 30v156H0Z" fill="#0c2846" />
+                  <path d="M0 228l96-30 74 26 92-38 86 40 84-24 96 32 76-20 36 22v124H0Z" fill="#0f3153" />
+
+                  <rect y="252" width="640" height="108" fill="#173d5d" />
+                  <rect y="252" width="640" height="6" fill="#2f8ea0" />
+
+                  <g>
+                    <rect x="36" y="238" width="220" height="22" fill="#163a59" />
+                    <rect x="36" y="238" width="220" height="5" fill="#2b8494" />
+                    <rect x="36" y="260" width="254" height="22" fill="#133250" />
+                    <rect x="36" y="260" width="254" height="5" fill="#2b8494" />
+                    <rect x="36" y="282" width="288" height="22" fill="#112c48" />
+                    <rect x="36" y="282" width="288" height="5" fill="#2b8494" />
+                    <g fill="#4db6c8">
+                      <rect x="48" y="230" width="9" height="8" />
+                      <rect x="66" y="230" width="9" height="8" />
+                      <rect x="84" y="230" width="9" height="8" />
+                      <rect x="102" y="230" width="9" height="8" />
+                      <rect x="120" y="230" width="9" height="8" />
+                      <rect x="138" y="230" width="9" height="8" />
+                      <rect x="156" y="230" width="9" height="8" />
+                      <rect x="174" y="230" width="9" height="8" />
+                      <rect x="192" y="230" width="9" height="8" />
+                      <rect x="210" y="230" width="9" height="8" />
+                      <rect x="52" y="252" width="9" height="8" />
+                      <rect x="70" y="252" width="9" height="8" />
+                      <rect x="88" y="252" width="9" height="8" />
+                      <rect x="106" y="252" width="9" height="8" />
+                      <rect x="124" y="252" width="9" height="8" />
+                      <rect x="142" y="252" width="9" height="8" />
+                      <rect x="160" y="252" width="9" height="8" />
+                      <rect x="178" y="252" width="9" height="8" />
+                      <rect x="196" y="252" width="9" height="8" />
+                      <rect x="214" y="252" width="9" height="8" />
+                      <rect x="232" y="252" width="9" height="8" />
+                      <rect x="50" y="274" width="9" height="8" />
+                      <rect x="68" y="274" width="9" height="8" />
+                      <rect x="86" y="274" width="9" height="8" />
+                      <rect x="104" y="274" width="9" height="8" />
+                      <rect x="122" y="274" width="9" height="8" />
+                      <rect x="140" y="274" width="9" height="8" />
+                      <rect x="158" y="274" width="9" height="8" />
+                      <rect x="176" y="274" width="9" height="8" />
+                      <rect x="194" y="274" width="9" height="8" />
+                      <rect x="212" y="274" width="9" height="8" />
+                      <rect x="230" y="274" width="9" height="8" />
+                      <rect x="248" y="274" width="9" height="8" />
+                    </g>
+                  </g>
+
+                  <rect x="326" y="238" width="26" height="84" fill="url(#v-water)" />
+                  <g fill="#bfe9ff" opacity="0.7">
+                    <rect x="332" y="246" width="14" height="4" />
+                    <rect x="330" y="268" width="18" height="4" />
+                    <rect x="334" y="292" width="12" height="4" />
+                  </g>
+
+                  <g>
+                    <rect x="408" y="166" width="56" height="104" fill="#173e62" />
+                    <rect x="452" y="166" width="12" height="104" fill="#11324f" />
+                    <path d="M400 170l36-30 36 30Z" fill="#0c2845" />
+                    <rect x="426" y="206" width="20" height="24" fill="#38bdf8" opacity="0.9" />
+                    <rect x="418" y="262" width="34" height="8" fill="#0d2a48" />
+                    <circle cx="436" cy="176" r="7" fill="#bfe9ff" />
+                    <g fill="#d9f2ff" opacity="0.92">
+                      <rect x="430" y="124" width="12" height="48" rx="3" />
+                      <rect x="430" y="176" width="12" height="48" rx="3" />
+                      <rect x="398" y="168" width="48" height="12" rx="3" />
+                      <rect x="454" y="168" width="48" height="12" rx="3" />
+                    </g>
+                    <circle cx="436" cy="176" r="5" fill="#1d9bf0" />
+                  </g>
+
+                  <g>
+                    <rect x="488" y="212" width="108" height="64" fill="#1a4468" />
+                    <rect x="580" y="212" width="8" height="64" fill="#123756" />
+                    <path d="M480 216l62-36 62 36Z" fill="#0d2a48" />
+                    <rect x="524" y="238" width="24" height="38" fill="#0b2136" />
+                    <rect x="552" y="230" width="18" height="16" fill="#38bdf8" />
+                    <rect x="500" y="230" width="16" height="16" fill="#38bdf8" opacity="0.8" />
+                    <rect x="488" y="276" width="108" height="7" fill="#123756" />
+                  </g>
+
+                  <g>
+                    <rect x="576" y="232" width="10" height="42" fill="#123049" />
+                    <rect x="558" y="210" width="46" height="12" fill="#1d6b7d" />
+                    <rect x="552" y="222" width="58" height="13" fill="#258396" />
+                    <rect x="566" y="235" width="30" height="10" fill="#2fa0b2" />
+                  </g>
+                  <g>
+                    <rect x="86" y="218" width="9" height="36" fill="#123049" />
+                    <rect x="68" y="198" width="44" height="12" fill="#1d6b7d" />
+                    <rect x="62" y="210" width="56" height="13" fill="#258396" />
+                  </g>
+
+                  <g>
+                    <rect x="222" y="316" width="54" height="20" fill="#2a5878" />
+                    <rect x="228" y="308" width="42" height="8" fill="#3a7296" />
+                    <circle cx="238" cy="336" r="5" fill="#0b2136" />
+                    <circle cx="260" cy="336" r="5" fill="#0b2136" />
+                    <rect x="238" y="318" width="18" height="10" fill="#1d9bf0" />
+                  </g>
+                  <g>
+                    <rect x="44" y="308" width="560" height="4" fill="#0f2b47" />
+                    <rect x="44" y="320" width="560" height="4" fill="#0f2b47" />
+                    <g fill="#153b5c">
+                      <rect x="60" y="306" width="8" height="20" />
+                      <rect x="116" y="306" width="8" height="20" />
+                      <rect x="172" y="306" width="8" height="20" />
+                      <rect x="292" y="306" width="8" height="20" />
+                      <rect x="348" y="306" width="8" height="20" />
+                      <rect x="404" y="306" width="8" height="20" />
+                      <rect x="460" y="306" width="8" height="20" />
+                      <rect x="516" y="306" width="8" height="20" />
+                      <rect x="572" y="306" width="8" height="20" />
+                    </g>
+                  </g>
+
+                  <g>
+                    <rect x="352" y="238" width="4" height="18" fill="#0d2a48" />
+                    <rect x="346" y="230" width="15" height="9" fill="#38bdf8" />
+                    <circle cx="353" cy="232" r="9" fill="#38bdf8" opacity="0.18" />
+                  </g>
+
+                  <g fill="#17395b">
+                    <rect x="146" y="282" width="18" height="12" rx="2" />
+                    <rect x="150" y="278" width="18" height="12" rx="2" />
+                    <rect x="604" y="286" width="16" height="12" rx="2" />
+                  </g>
+                  <g fill="#2f6b8e">
+                    <rect x="150" y="280" width="18" height="4" />
+                    <rect x="608" y="288" width="16" height="4" />
+                  </g>
+
+                  <rect y="344" width="640" height="16" fill="#081a2c" />
+                </svg>
+              </div>
+              <div class="world__body">
+                <h3>Свои фишки без поломки ваниллы</h3>
+                <p>
+                  Никаких кастомных мечей и второй экономики. Фермы, редстоун,
+                  лошади и зелья работают как в обычном Minecraft. Добавляем
+                  только удобства, которые не меняют суть выживания.
+                </p>
+              </div>
             </article>
           </div>
         </div>
       </section>
-
-      <section class="section section--tight" id="rules" aria-labelledby="rules-title">
+      <section class="section section--how" id="how">
         <div class="wrap">
-          <div class="rules">
-            <div class="rules__intro">
-              <span class="section__tag">Правила</span>
-              <h2 id="rules-title">Три правила, без мелкого шрифта</h2>
+          <div class="how">
+            <div class="how__intro">
+              <h2>Первый вход</h2>
+              <p>
+                Ничего скачивать не нужно: только Java-клиент и IP. Регистрация
+                занимает полминуты, дальше играешь как обычно.
+              </p>
             </div>
-            <ol class="rules__list">
-              <li><span>01</span>Не гриферить и не воровать.</li>
-              <li><span>02</span>Читы и X-Ray — бан без разговоров.</li>
-              <li><span>03</span>Споры решают админы, а не толпа.</li>
+
+            <ol class="how__steps">
+              <li>
+                <span class="how__num">1</span>
+                <div>
+                  <h3>Запусти 1.21.11</h3>
+                  <p>Официальный лаунчер или любой другой — без модов и сборок.</p>
+                </div>
+              </li>
+              <li>
+                <span class="how__num">2</span>
+                <div>
+                  <h3>Добавь сервер</h3>
+                  <p>
+                    Multiplayer → Add Server → IP
+                    <code>msk.netrix.pw:15216</code>.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="how__num">3</span>
+                <div>
+                  <h3>Зарегистрируйся</h3>
+                  <p>
+                    На спавне введи <code>/register пароль пароль</code>, потом
+                    заходи через <code>/login</code>.
+                  </p>
+                </div>
+              </li>
             </ol>
           </div>
         </div>
       </section>
 
-      <section class="section" id="how" aria-labelledby="how-title">
+      <section class="section" id="pass">
         <div class="wrap">
-          <div class="section__head">
-            <span class="section__tag">Как начать</span>
-            <h2 id="how-title">Три шага до спавна</h2>
-            <p class="section__lede">
-              Ничего скачивать не нужно. Только Java-клиент и IP сервера.
-            </p>
-          </div>
-
-          <ol class="steps">
-            <li class="step">
-              <span class="step__num">1</span>
-              <h3>Запусти Java 1.21.11</h3>
-              <p>Подойдёт официальный лаунчер или любой другой. Моды не нужны.</p>
-            </li>
-            <li class="step">
-              <span class="step__num">2</span>
-              <h3>Добавь сервер</h3>
-              <p>
-                Multiplayer → Add Server → вставь IP <code>msk.netrix.pw:15216</code>.
-              </p>
-            </li>
-            <li class="step">
-              <span class="step__num">3</span>
-              <h3>Зарегистрируйся</h3>
-              <p>
-                На спавне введи <code>/register пароль пароль</code>. Дальше —
-                <code>/login</code> при входе.
-              </p>
-            </li>
-          </ol>
-
-          <p class="section__note">
-            Забыл пароль — напиши в Discord, восстановим доступ вручную.
-          </p>
-        </div>
-      </section>
-      <section class="section" id="shop" aria-labelledby="shop-title">
-        <div class="wrap">
-          <div class="section__head">
-            <span class="section__tag">Донат</span>
-            <h2 id="shop-title">Привилегии</h2>
-            <p class="section__lede">
-              Три ранга на сезон. Косметика и удобные команды — без креатива,
-              предметов и преимущества в PvP. Заявка через Discord, ранг
-              привязывается к нику.
-            </p>
-          </div>
-
-          <div class="prices">
-            <article class="price">
-              <div class="price__id">
-                <h3>Богач</h3>
-                <p class="price__tag">Для тех, кто любит детали</p>
-              </div>
-              <ul class="price__perks">
-                <li>Префикс <code>[Богач]</code> в чате и табе</li>
-                <li>Цветной ник: <code>/nick</code> с hex-цветами</li>
-                <li>Цветные таблички на знаках</li>
-                <li>Три точки дома через <code>/sethome</code></li>
-              </ul>
-              <div class="price__buy">
-                <p class="price__amount">149 <span>₽ / сезон</span></p>
-                <button class="button button--outline" type="button" data-order="rich">
-                  Купить
-                </button>
-              </div>
-            </article>
-
-            <article class="price price--featured">
-              <span class="price__badge">Популярный</span>
-              <div class="price__id">
-                <h3>Премиум</h3>
-                <p class="price__tag">Лучший баланс удобств</p>
-              </div>
-              <ul class="price__perks">
-                <li>Всё из «Богач»</li>
-                <li><code>/hat</code> — надеть блок на голову</li>
-                <li><code>/enderchest</code>, <code>/workbench</code>, <code>/anvil</code></li>
-                <li><code>/back</code> — вернуться к месту смерти</li>
-                <li>Пять точек дома</li>
-                <li>Цветной чат</li>
-              </ul>
-              <div class="price__buy">
-                <p class="price__amount">349 <span>₽ / сезон</span></p>
-                <button class="button button--solid" type="button" data-order="premium">
-                  Купить
-                </button>
-              </div>
-            </article>
-
-            <article class="price">
-              <div class="price__id">
-                <h3>Легенда</h3>
-                <p class="price__tag">Максимум комфорта</p>
-              </div>
-              <ul class="price__perks">
-                <li>Всё из «Премиум»</li>
-                <li>Неограниченное число домов</li>
-                <li>Вход на полный сервер</li>
-                <li>Своё время и погода: <code>/ptime</code>, <code>/pweather</code></li>
-                <li>Самый заметный префикс в табе</li>
-              </ul>
-              <div class="price__buy">
-                <p class="price__amount">699 <span>₽ / сезон</span></p>
-                <button class="button button--outline" type="button" data-order="legend">
-                  Купить
-                </button>
-              </div>
-            </article>
-          </div>
-
-          <div class="checkout" id="checkout">
-            <form class="order" id="order-form" novalidate>
-              <h3 class="order__title">Быстрое оформление</h3>
-              <p class="order__lede" id="order-lede">
-                Выбери ранг и напиши ник — сайт подготовит заявку. Пароль от
-                аккаунта вводить не нужно.
+          <article class="pass">
+            <div class="pass__info">
+              <h2>Проходка на сезон</h2>
+              <p class="pass__lede">
+                Один платёж до конца сезона. Ранг привязан к нику и даёт
+                косметику и удобные команды — без креатива, предметов и
+                преимущества в PvP.
               </p>
 
-              <div class="tier-picker" role="radiogroup" aria-label="Ранг">
-                <label class="tier-pick">
-                  <input type="radio" name="tier" value="rich" />
-                  <span class="tier-pick__name">Богач</span>
-                  <span class="tier-pick__price">149 ₽</span>
-                </label>
-                <label class="tier-pick">
-                  <input type="radio" name="tier" value="premium" checked />
-                  <span class="tier-pick__name">Премиум</span>
-                  <span class="tier-pick__price">349 ₽</span>
-                </label>
-                <label class="tier-pick">
-                  <input type="radio" name="tier" value="legend" />
-                  <span class="tier-pick__name">Легенда</span>
-                  <span class="tier-pick__price">699 ₽</span>
-                </label>
+              <ul class="pass__list">
+                <li>Префикс «Премиум» в чате и табе</li>
+                <li><code>/hat</code>, <code>/enderchest</code>, <code>/workbench</code>, <code>/anvil</code></li>
+                <li><code>/back</code> и пять точек дома</li>
+                <li>Цветной ник и цветной чат</li>
+                <li>Всё, что входит в проходку «Богач»</li>
+              </ul>
+
+              <p class="pass__alt">
+                Нужен «Богач» за 149 ₽ или «Легенда» за 699 ₽ — напиши в
+                Discord, поможем выбрать без навязывания.
+              </p>
+            </div>
+
+            <div class="pass__buy">
+              <div class="pass__price">
+                <strong>349</strong>
+                <span>₽ за сезон</span>
               </div>
 
-              <div class="order__grid">
-                <label class="field">
-                  <span class="field__label">Ник в Minecraft</span>
+              <form class="apply" id="order-form" novalidate>
+                <input type="hidden" name="tier" value="premium" />
+
+                <label class="apply__field">
+                  <span>Ник в Minecraft</span>
                   <input
-                    class="field__input"
                     name="nick"
                     type="text"
                     autocomplete="username"
@@ -425,10 +929,10 @@
                     required
                   />
                 </label>
-                <label class="field">
-                  <span class="field__label">Почта или Discord</span>
+
+                <label class="apply__field">
+                  <span>Почта или Discord</span>
                   <input
-                    class="field__input"
                     name="contact"
                     type="email"
                     autocomplete="email"
@@ -436,100 +940,94 @@
                     required
                   />
                 </label>
-              </div>
 
-              <label class="agree">
-                <input type="checkbox" name="agree" required />
-                <span>Мне 14+ и я согласен с правилами сервера</span>
-              </label>
+                <label class="agree">
+                  <input type="checkbox" name="agree" required />
+                  <span>Мне 14+ и я согласен с правилами сервера</span>
+                </label>
 
-              <button class="button button--solid button--wide" type="submit" id="order-submit">
-                <span id="order-submit-label">Перейти к оплате</span>
-              </button>
+                <button class="btn btn--primary btn--wide" type="submit" id="order-submit">
+                  <span id="order-submit-label">Оформить проходку</span>
+                </button>
 
-              <p class="form-error" id="order-error" role="alert"></p>
+                <p class="form-error" id="order-error" role="alert"></p>
 
-              <div class="result" id="order-result" hidden>
-                <span class="result__label" id="order-result-label">Оплата открыта</span>
-                <pre class="result__text" id="order-text" hidden></pre>
-                <div class="result__actions">
-                  <a
-                    class="button button--solid"
-                    id="order-paylink"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    hidden
-                  >
-                    Открыть оплату
-                  </a>
-                  <button class="button button--outline" type="button" data-copy-order hidden>
-                    Скопировать
-                  </button>
-                  <a class="button button--outline" data-link="discord" href="#" hidden>
-                    Открыть Discord
-                  </a>
+                <div class="result" id="order-result" hidden>
+                  <span class="result__label" id="order-result-label">Заявка готова</span>
+                  <pre class="result__text" id="order-text" hidden></pre>
+                  <div class="result__actions">
+                    <a
+                      class="btn btn--primary btn--sm"
+                      id="order-paylink"
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      hidden
+                    >
+                      Открыть оплату
+                    </a>
+                    <button class="btn btn--dark btn--sm" type="button" data-copy-order hidden>
+                      Скопировать
+                    </button>
+                    <a class="btn btn--dark btn--sm" data-link="discord" href="#" hidden>
+                      Открыть Discord
+                    </a>
+                  </div>
+                  <p class="result__hint" id="order-hint"></p>
                 </div>
-                <p class="result__hint" id="order-hint"></p>
-              </div>
 
-              <p class="order__fine">
-                Нет аккаунта в игре? Зайди на сервер и выполни
-                <code>/register</code> — ранг привяжется к нику автоматически.
-              </p>
-            </form>
-
-            <aside class="limits">
-              <h3>Чего не купить</h3>
-              <ul>
-                <li>Креатив и <code>/gamemode</code></li>
-                <li>Предметы и деньги из воздуха</li>
-                <li>Обход правил и снятие бана</li>
-                <li>Преимущество в PvP</li>
-              </ul>
-              <p class="limits__note">
-                Ранги не дают силы, брони и оружия. Только оформление и удобные
-                команды.
-              </p>
-            </aside>
-          </div>
-
-          <p class="section__note">
-            Ранг привязывается к нику и действует до конца сезона. Деньги идут на
-            хостинг, бэкапы и обновления.
-          </p>
+                <p class="apply__note">
+                  Оплата и выдача — через Discord: оставь заявку, мы ответим в
+                  тикете «Магазин».
+                </p>
+              </form>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="rules-band" id="rules">
+        <div class="wrap rules-band__inner">
+          <h2>Правила простые</h2>
+          <ul>
+            <li>Не гриферить и не воровать.</li>
+            <li>Читы и X-Ray — бан без разговоров.</li>
+            <li>Споры решают админы, а не толпа.</li>
+          </ul>
+          <a class="rules-band__link" data-link="discord" href="#">Полные правила в Discord</a>
         </div>
       </section>
     </main>
 
     <footer class="footer">
       <div class="wrap">
-        <div class="footer__grid">
+        <div class="footer__inner">
           <div class="footer__brand">
-            <a class="wordmark" href="#top">
-              <span class="wordmark__mark" aria-hidden="true">
+            <a class="brand" href="#top">
+              <span class="brand__mark" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 2-5h9" /></svg>
               </span>
-              pulse<span class="wordmark__dot">.smp</span>
+              pulse<span class="brand__dot">.smp</span>
             </a>
-            <p class="footer__meta">
-              Java <span data-version>1.21.11</span> · Paper<br />
-              <code data-ip>msk.netrix.pw:15216</code>
+            <p>
+              Приватное выживание на Java <span data-version>1.21.11</span>.
+              Небольшой сервер, где проще познакомиться и договориться.
             </p>
           </div>
 
           <nav class="footer__links" aria-label="Ссылки в подвале">
-            <a data-link="discord" href="#">Discord</a>
-            <a href="#shop">Донат</a>
-            <a href="#rules">Правила</a>
+            <a href="#server">Сервер</a>
             <a href="#how">Как играть</a>
+            <a href="#pass">Проходка</a>
+            <a data-link="discord" href="#">Discord</a>
             <a href="#top">Наверх</a>
           </nav>
         </div>
 
         <p class="footer__legal">
-          © <span data-year>2026</span> pulse.smp · Not an official Minecraft
-          product. Not approved by or associated with Mojang Studios or Microsoft.
+          © <span data-year>2026</span> pulse.smp · Java <span data-version>1.21.11</span> ·
+          <code data-ip>msk.netrix.pw:15216</code><br />
+          Not an official Minecraft product. Not approved by or associated with
+          Mojang Studios or Microsoft.
         </p>
       </div>
     </footer>
@@ -540,3 +1038,7 @@
     <script src="script.js"></script>
   </body>
 </html>
+          </div>
+        </div>
+      </section>
+

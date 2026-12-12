@@ -202,7 +202,7 @@
       const online = hasPay(tierInput.value);
 
       if (submitLabel) {
-        submitLabel.textContent = online ? "Перейти к оплате" : "Сформировать заявку";
+        submitLabel.textContent = online ? "Перейти к оплате" : "Оформить проходку";
       }
 
       if (contactInput) {
