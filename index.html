@@ -3,34 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>pulse.smp — выживание на Java 1.21.11</title>
+    <title>pulse.smp — сезонный SMP на Java 1.21.11</title>
     <meta
       name="description"
-      content="Сезонный SMP на Java 1.21.11: защищённый спавн, экономика и дома. IP: msk.netrix.pw:15216."
+      content="pulse.smp — сезонный SMP на Java 1.21.11. Защищённый спавн, живая экономика, дома и комьюнити. IP: msk.netrix.pw:15216."
     />
-    <meta name="theme-color" content="#F3F0E6" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#071324" />
+    <meta name="color-scheme" content="dark" />
     <meta name="robots" content="index, follow" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:site_name" content="pulse.smp" />
-    <meta property="og:title" content="pulse.smp — выживание на Java 1.21.11" />
+    <meta property="og:title" content="pulse.smp — сезонный SMP на Java 1.21.11" />
     <meta
       property="og:description"
-      content="Сезонный SMP: защищённый спавн, экономика и дома. Заходи: msk.netrix.pw:15216."
+      content="Защищённый спавн, экономика и дома. Заходи: msk.netrix.pw:15216."
     />
     <meta name="twitter:card" content="summary" />
 
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3F0E6'/%3E%3Cpath d='M12 18h40M12 32h26M12 46h34' stroke='%23B83B1D' stroke-width='6'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338BDF8'/%3E%3Cstop offset='1' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23071324'/%3E%3Cpath d='M10 32h10l5-12 8 24 5-12h16' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -40,7 +40,7 @@
 
     <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       <symbol id="i-copy" viewBox="0 0 24 24">
-        <rect x="9" y="9" width="11" height="11" />
+        <rect x="9" y="9" width="11" height="11" rx="2" />
         <path d="M5 15V5a2 2 0 0 1 2-2h10" />
       </symbol>
       <symbol id="i-check" viewBox="0 0 24 24">
@@ -52,23 +52,53 @@
       <symbol id="i-close" viewBox="0 0 24 24">
         <path d="M6 6l12 12M18 6 6 18" />
       </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path d="M21 12a8 8 0 0 1-8 8H4l2.4-3.2A8 8 0 1 1 21 12Z" />
+        <path d="M8 11h8M8 15h5" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 9.4 4.1-1.2 7-5 7-9.4V6l-7-3Z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.2" />
+        <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
+        <path d="M16 5.5a3 3 0 0 1 0 5.6M17 14.4a5 5 0 0 1 3.5 4.6" />
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24">
+        <path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Z" />
+        <path d="M9 4v13M15 6.5v13" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
     </svg>
+
+    <div class="glow glow--one" aria-hidden="true"></div>
+    <div class="glow glow--two" aria-hidden="true"></div>
 
     <header class="nav" id="top">
       <div class="nav__inner">
-        <a class="wordmark" href="#top" aria-label="pulse.smp — наверх">pulse<span>.</span>smp</a>
+        <a class="wordmark" href="#top" aria-label="pulse.smp — наверх">
+          <span class="wordmark__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 2-5h9" /></svg>
+          </span>
+          pulse<span class="wordmark__dot">.smp</span>
+        </a>
 
         <nav class="nav__links" aria-label="Основная навигация">
-          <a href="#inside">Внутри</a>
-          <a href="#how">Как зайти</a>
-          <a href="#shop">Магазин</a>
-          <a href="#checkout">Оплата</a>
-          <a href="#status">Онлайн</a>
+          <a href="#top">Главная</a>
+          <a href="#inside">О сервере</a>
+          <a href="#shop">Донат</a>
+          <a href="#rules">Правила</a>
+          <a href="#how">Вики</a>
         </nav>
 
         <div class="nav__actions">
-          <a class="button button--outline button--sm" href="#how">Вход</a>
-          <a class="button button--solid button--sm" data-link="discord" href="#">Discord</a>
+          <a class="button button--solid button--sm" href="#how">Играть</a>
         </div>
 
         <button
@@ -84,110 +114,160 @@
       </div>
 
       <div class="nav__mobile" id="nav-mobile">
-        <a href="#inside">Внутри</a>
-        <a href="#how">Как зайти</a>
-        <a href="#shop">Магазин</a>
-        <a href="#checkout">Оплата</a>
-        <a href="#status">Онлайн</a>
+        <a href="#top">Главная</a>
+        <a href="#inside">О сервере</a>
+        <a href="#shop">Донат</a>
+        <a href="#rules">Правила</a>
+        <a href="#how">Вики</a>
         <div class="nav__mobile-actions">
-          <a class="button button--outline" href="#how">Вход</a>
-          <a class="button button--solid" data-link="discord" href="#">Discord</a>
+          <a class="button button--solid" href="#how">Играть</a>
         </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="intro" aria-labelledby="intro-title">
+      <section class="hero" aria-labelledby="hero-title">
         <div class="wrap">
-          <div class="intro__grid">
-            <div class="intro__lead">
-              <h1 id="intro-title">Выживаем.<br />Строим.<br /><span>Вместе.</span></h1>
+          <div class="hero__grid">
+            <div class="hero__lead">
+              <span class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                Сезон 1 · открыт
+              </span>
 
-              <p class="intro__text">
-                Сезонный SMP на Java 1.21.11: защищённый спавн, экономика и дома.
-                Без модов — заходи по IP, регистрация занимает полминуты.
+              <h1 id="hero-title">
+                Новый сезон.<br />
+                Чистый старт.<br />
+                <span class="text-gradient">Твоя история.</span>
+              </h1>
+
+              <p class="hero__text">
+                pulse.smp — сезонный SMP на Java 1.21.11. Защищённый спавн, живая
+                экономика, дома и комьюнити, которое не бросает на полпути.
               </p>
 
-              <div class="serverline">
-                <span class="serverline__label">IP сервера</span>
-                <code data-ip>msk.netrix.pw:15216</code>
-                <button class="serverline__copy" type="button" data-copy aria-label="Скопировать IP">
-                  <svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy" /></svg>
-                  <svg class="icon icon--check" aria-hidden="true"><use href="#i-check" /></svg>
-                </button>
-              </div>
-
-              <div class="intro__actions">
-                <button class="button button--solid" type="button" data-copy>Скопировать IP</button>
-                <a class="button button--outline" data-link="discord" href="#">Discord</a>
+              <div class="hero__actions">
+                <a class="button button--solid" data-link="discord" href="#">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg>
+                  Discord
+                </a>
+                <a class="button button--outline" href="#how">
+                  Как начать
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
               </div>
             </div>
 
-            <aside class="status" id="status" aria-live="polite" aria-label="Статус сервера">
-              <div class="status__head">
-                <span class="status__name">Статус сервера</span>
-                <span class="status__state" id="status-live">
-                  <span class="dot" aria-hidden="true"></span>
-                  <span id="status-label">Проверяю…</span>
-                </span>
+            <div class="hero__panel">
+              <div class="ipcard">
+                <div class="ipcard__head">
+                  <span class="ipcard__label">IP сервера</span>
+                  <span class="ipcard__badge">Java <span data-version>1.21.11</span></span>
+                </div>
+                <div class="ipcard__row">
+                  <code data-ip>msk.netrix.pw:15216</code>
+                  <button class="ipcard__copy" type="button" data-copy aria-label="Скопировать IP">
+                    <svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy" /></svg>
+                    <svg class="icon icon--check" aria-hidden="true"><use href="#i-check" /></svg>
+                    <span class="ipcard__copy-text">Скопировать</span>
+                  </button>
+                </div>
               </div>
 
-              <div class="status__count">
-                <span id="players-online">—</span>
-                <span class="status__of">/</span>
-                <span id="players-max">—</span>
-              </div>
+              <aside class="live" id="status" aria-live="polite" aria-label="Статус сервера">
+                <div class="live__head">
+                  <span class="live__title">Сейчас на сервере</span>
+                  <span class="live__state" id="status-live">
+                    <span class="dot" aria-hidden="true"></span>
+                    <span id="status-label">Проверяю…</span>
+                  </span>
+                </div>
 
-              <dl class="status__table">
-                <div><dt>Версия</dt><dd id="server-version">1.21.11</dd></div>
-                <div><dt>Ядро</dt><dd>Paper</dd></div>
-                <div><dt>Режим</dt><dd>Survival</dd></div>
-                <div><dt>Обновлено</dt><dd id="status-updated">—</dd></div>
-              </dl>
-            </aside>
+                <div class="live__count">
+                  <span id="players-online">—</span>
+                  <span class="live__sep">/</span>
+                  <span class="live__max" id="players-max">—</span>
+                </div>
+
+                <dl class="live__meta">
+                  <div><dt>Версия</dt><dd id="server-version">1.21.11</dd></div>
+                  <div><dt>Обновлено</dt><dd id="status-updated">—</dd></div>
+                </dl>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="inside" aria-labelledby="inside-title">
+        <div class="wrap">
+          <div class="section__head">
+            <span class="section__tag">О сервере</span>
+            <h2 id="inside-title">Почему здесь остаются</h2>
+            <p class="section__lede">
+              Никакой витрины механик. Только то, что реально влияет на игру каждый вечер.
+            </p>
+          </div>
+
+          <div class="features">
+            <article class="feature">
+              <span class="feature__icon">
+                <svg class="icon" aria-hidden="true"><use href="#i-map" /></svg>
+              </span>
+              <h3>Честный сезон</h3>
+              <p>
+                Один сезон — одна карта. В конце вайп и чистый старт: прогресс
+                обнуляется, правила и экономика остаются.
+              </p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon">
+                <svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg>
+              </span>
+              <h3>Стабильный TPS</h3>
+              <p>
+                Paper 1.21.11 и оптимизации. Лаги чиним, а не ждём следующего
+                рестарта по расписанию.
+              </p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon">
+                <svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg>
+              </span>
+              <h3>Спавн под защитой</h3>
+              <p>
+                Центр карты закрыт для чужих: ни сломать, ни поджечь, ни открыть
+                сундук. Дальше — твоя стройка и твои границы.
+              </p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon">
+                <svg class="icon" aria-hidden="true"><use href="#i-users" /></svg>
+              </span>
+              <h3>Свои люди</h3>
+              <p>
+                Чат с радиусом, общие проекты и Discord для заявок. Споры решают
+                админы, а не толпа в комментариях.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="inside" aria-labelledby="inside-title">
+      <section class="section section--tight" id="rules" aria-labelledby="rules-title">
         <div class="wrap">
-          <div class="section__head">
-            <h2 id="inside-title">Что здесь есть</h2>
-            <p class="section__lede">Пять вещей, которые важны в игре. Без списка механик ради галочки.</p>
-          </div>
-
-          <div class="ledger">
-            <article class="ledger__row">
-              <h3>Мир на сезон</h3>
-              <div>
-                <p>Карта живёт один сезон: в конце — вайп и чистый старт. Спавн, правила и экономика остаются, прогресс обнуляется.</p>
-                <p class="ledger__meta">Сезон 1 · с 12 декабря 2026</p>
-              </div>
-            </article>
-
-            <article class="ledger__row">
-              <h3>Экономика</h3>
-              <p>Игровая валюта и <code>/pay</code>. Без витрины «победить за деньги».</p>
-            </article>
-
-            <article class="ledger__row">
-              <h3>Спавн под защитой</h3>
-              <p>Центр карты закрыт для чужих: ни сломать, ни поджечь, ни открыть сундук. Дальше — твоя стройка.</p>
-            </article>
-
-            <article class="ledger__row">
-              <h3>Без лагов</h3>
-              <p>Paper 1.21.11 и оптимизации. Лаги чиним, а не ждём следующего рестарта.</p>
-            </article>
-
-            <article class="ledger__row ledger__row--rules">
-              <h3>Три правила</h3>
-              <ol class="rules">
-                <li>Не гриферить и не воровать.</li>
-                <li>Читы и X-Ray — бан.</li>
-                <li>Споры решают админы, а не толпа.</li>
-              </ol>
-            </article>
+          <div class="rules">
+            <div class="rules__intro">
+              <span class="section__tag">Правила</span>
+              <h2 id="rules-title">Три правила, без мелкого шрифта</h2>
+            </div>
+            <ol class="rules__list">
+              <li><span>01</span>Не гриферить и не воровать.</li>
+              <li><span>02</span>Читы и X-Ray — бан без разговоров.</li>
+              <li><span>03</span>Споры решают админы, а не толпа.</li>
+            </ol>
           </div>
         </div>
       </section>
@@ -195,8 +275,11 @@
       <section class="section" id="how" aria-labelledby="how-title">
         <div class="wrap">
           <div class="section__head">
+            <span class="section__tag">Как начать</span>
             <h2 id="how-title">Три шага до спавна</h2>
-            <p class="section__lede">Ничего скачивать не нужно. Только Java-клиент и IP.</p>
+            <p class="section__lede">
+              Ничего скачивать не нужно. Только Java-клиент и IP сервера.
+            </p>
           </div>
 
           <ol class="steps">
@@ -208,12 +291,17 @@
             <li class="step">
               <span class="step__num">2</span>
               <h3>Добавь сервер</h3>
-              <p>Multiplayer → Add Server → вставь IP <code>msk.netrix.pw:15216</code>.</p>
+              <p>
+                Multiplayer → Add Server → вставь IP <code>msk.netrix.pw:15216</code>.
+              </p>
             </li>
             <li class="step">
               <span class="step__num">3</span>
               <h3>Зарегистрируйся</h3>
-              <p>На спавне введи <code>/register пароль пароль</code>. Дальше — <code>/login</code> при входе.</p>
+              <p>
+                На спавне введи <code>/register пароль пароль</code>. Дальше —
+                <code>/login</code> при входе.
+              </p>
             </li>
           </ol>
 
@@ -222,14 +310,15 @@
           </p>
         </div>
       </section>
-
       <section class="section" id="shop" aria-labelledby="shop-title">
         <div class="wrap">
           <div class="section__head">
+            <span class="section__tag">Донат</span>
             <h2 id="shop-title">Привилегии</h2>
             <p class="section__lede">
-              Три ранга на сезон. Косметика и удобные команды — без креатива, предметов
-              и преимущества в PvP. Заявка через Discord, ранг привязывается к нику.
+              Три ранга на сезон. Косметика и удобные команды — без креатива,
+              предметов и преимущества в PvP. Заявка через Discord, ранг
+              привязывается к нику.
             </p>
           </div>
 
@@ -237,6 +326,7 @@
             <article class="price">
               <div class="price__id">
                 <h3>Богач</h3>
+                <p class="price__tag">Для тех, кто любит детали</p>
               </div>
               <ul class="price__perks">
                 <li>Префикс <code>[Богач]</code> в чате и табе</li>
@@ -246,13 +336,17 @@
               </ul>
               <div class="price__buy">
                 <p class="price__amount">149 <span>₽ / сезон</span></p>
-                <button class="button button--outline" type="button" data-order="rich">Купить</button>
+                <button class="button button--outline" type="button" data-order="rich">
+                  Купить
+                </button>
               </div>
             </article>
 
             <article class="price price--featured">
+              <span class="price__badge">Популярный</span>
               <div class="price__id">
                 <h3>Премиум</h3>
+                <p class="price__tag">Лучший баланс удобств</p>
               </div>
               <ul class="price__perks">
                 <li>Всё из «Богач»</li>
@@ -264,13 +358,16 @@
               </ul>
               <div class="price__buy">
                 <p class="price__amount">349 <span>₽ / сезон</span></p>
-                <button class="button button--paper" type="button" data-order="premium">Купить</button>
+                <button class="button button--solid" type="button" data-order="premium">
+                  Купить
+                </button>
               </div>
             </article>
 
             <article class="price">
               <div class="price__id">
                 <h3>Легенда</h3>
+                <p class="price__tag">Максимум комфорта</p>
               </div>
               <ul class="price__perks">
                 <li>Всё из «Премиум»</li>
@@ -281,17 +378,19 @@
               </ul>
               <div class="price__buy">
                 <p class="price__amount">699 <span>₽ / сезон</span></p>
-                <button class="button button--outline" type="button" data-order="legend">Купить</button>
+                <button class="button button--outline" type="button" data-order="legend">
+                  Купить
+                </button>
               </div>
             </article>
           </div>
 
           <div class="checkout" id="checkout">
             <form class="order" id="order-form" novalidate>
-              <h3 class="order__title">Оформить ранг</h3>
+              <h3 class="order__title">Быстрое оформление</h3>
               <p class="order__lede" id="order-lede">
-                Выбери ранг и напиши ник — сайт подготовит заявку. Пароль от аккаунта
-                вводить не нужно.
+                Выбери ранг и напиши ник — сайт подготовит заявку. Пароль от
+                аккаунта вводить не нужно.
               </p>
 
               <div class="tier-picker" role="radiogroup" aria-label="Ранг">
@@ -327,7 +426,7 @@
                   />
                 </label>
                 <label class="field">
-                  <span class="field__label">Почта для чека</span>
+                  <span class="field__label">Почта или Discord</span>
                   <input
                     class="field__input"
                     name="contact"
@@ -354,11 +453,22 @@
                 <span class="result__label" id="order-result-label">Оплата открыта</span>
                 <pre class="result__text" id="order-text" hidden></pre>
                 <div class="result__actions">
-                  <a class="button button--solid" id="order-paylink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                  <a
+                    class="button button--solid"
+                    id="order-paylink"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hidden
+                  >
                     Открыть оплату
                   </a>
-                  <button class="button button--outline" type="button" data-copy-order hidden>Скопировать</button>
-                  <a class="button button--outline" data-link="discord" href="#" hidden>Открыть Discord</a>
+                  <button class="button button--outline" type="button" data-copy-order hidden>
+                    Скопировать
+                  </button>
+                  <a class="button button--outline" data-link="discord" href="#" hidden>
+                    Открыть Discord
+                  </a>
                 </div>
                 <p class="result__hint" id="order-hint"></p>
               </div>
@@ -377,7 +487,10 @@
                 <li>Обход правил и снятие бана</li>
                 <li>Преимущество в PvP</li>
               </ul>
-              <p class="limits__note">Ранги не дают силы, брони и оружия. Только оформление и удобные команды.</p>
+              <p class="limits__note">
+                Ранги не дают силы, брони и оружия. Только оформление и удобные
+                команды.
+              </p>
             </aside>
           </div>
 
@@ -392,22 +505,31 @@
     <footer class="footer">
       <div class="wrap">
         <div class="footer__grid">
-          <div>
-            <a class="wordmark wordmark--footer" href="#top">pulse<span>.</span>smp</a>
+          <div class="footer__brand">
+            <a class="wordmark" href="#top">
+              <span class="wordmark__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M2 12h4l2-5 3 10 2-5h9" /></svg>
+              </span>
+              pulse<span class="wordmark__dot">.smp</span>
+            </a>
             <p class="footer__meta">
               Java <span data-version>1.21.11</span> · Paper<br />
               <code data-ip>msk.netrix.pw:15216</code>
             </p>
           </div>
+
           <nav class="footer__links" aria-label="Ссылки в подвале">
             <a data-link="discord" href="#">Discord</a>
-            <a href="#shop">Магазин</a>
-            <a href="#how">Как зайти</a>
+            <a href="#shop">Донат</a>
+            <a href="#rules">Правила</a>
+            <a href="#how">Как играть</a>
             <a href="#top">Наверх</a>
           </nav>
         </div>
+
         <p class="footer__legal">
-          © <span data-year>2026</span> pulse.smp. Не связан с Mojang Studios или Microsoft.
+          © <span data-year>2026</span> pulse.smp · Not an official Minecraft
+          product. Not approved by or associated with Mojang Studios or Microsoft.
         </p>
       </div>
     </footer>

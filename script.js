@@ -256,13 +256,13 @@
         return;
       }
 
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      if (url && email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
         if (errorEl) errorEl.textContent = "Почта выглядит неверно — проверь адрес.";
         contactInput.focus();
         return;
       }
 
-      if (!url && !email) {
+      if (!url && email.length < 2) {
         if (errorEl) errorEl.textContent = "Укажи почту или Discord — туда придёт ответ по заявке.";
         contactInput.focus();
         return;
