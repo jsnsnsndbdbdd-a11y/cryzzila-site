@@ -322,7 +322,7 @@
       }
 
       const text = [
-        "Заявка на привилегию · SMP CryzZiLA",
+        "Заявка на привилегию · pulse.smp",
         "Ранг: " + (TIERS[tier] || tier),
         "Ник: " + nick,
         "Контакт: " + email

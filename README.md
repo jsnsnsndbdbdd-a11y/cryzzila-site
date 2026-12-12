@@ -1,4 +1,4 @@
-# Сайт SMP CryzZiLA
+# Сайт pulse.smp
 
 Одностраничный лендинг сервера. Статика без сборки и зависимостей: HTML, CSS, JS.
 
@@ -123,7 +123,7 @@ py -m http.server 4173 --directory cryzzila-site
 cd cryzzila-site
 git init
 git add .
-git commit -m "SMP CryzZiLA landing"
+git commit -m "pulse.smp landing"
 git branch -M main
 git remote add origin https://github.com/<username>/cryzzila-site.git
 git push -u origin main
