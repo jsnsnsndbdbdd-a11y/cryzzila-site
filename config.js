@@ -4,7 +4,8 @@ window.CRYZZILA = {
   serverIp: "msk.netrix.pw:15216",
   version: "1.21.11",
 
-  // Ссылка-приглашение Discord. Если очистить — кнопки покажут уведомление.
+  // Ссылка-приглашение Discord: "https://discord.gg/xxxxxxx"
+  // Пока пусто — кнопки покажут уведомление.
   discordUrl: "https://discord.gg/9hMByZSHX5",
 
   // Оплата на сайте: ссылка на страницу товара из донат-платформы

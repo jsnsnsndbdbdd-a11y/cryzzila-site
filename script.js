@@ -155,7 +155,6 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const TIERS = { rich: "Богач", premium: "Премиум", legend: "Легенда" };
-  const PRICES = { rich: "149", premium: "349", legend: "699" };
 
   const checkout = cfg.checkout || {};
 
@@ -190,8 +189,6 @@
     const textEl = $("#order-text");
     const payLink = $("#order-paylink");
     const hintEl = $("#order-hint");
-    const priceEl = $("#order-price");
-    const tierNameEl = $("#order-tier-name");
     const copyBtn = $("[data-copy-order]", orderForm);
     const discordBtn = $('[data-link="discord"]', orderForm);
 
@@ -202,11 +199,7 @@
     const hasPay = (tier) => Boolean(payUrl(tier, "x"));
 
     function syncMode() {
-      const tier = tierInput.value;
-      const online = hasPay(tier);
-
-      if (priceEl) priceEl.textContent = PRICES[tier] || "—";
-      if (tierNameEl) tierNameEl.textContent = TIERS[tier] || tier;
+      const online = hasPay(tierInput.value);
 
       if (submitLabel) {
         submitLabel.textContent = online ? "Перейти к оплате" : "Оформить проходку";
