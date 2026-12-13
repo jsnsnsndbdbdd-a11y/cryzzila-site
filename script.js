@@ -3,7 +3,7 @@
 
   const cfg = Object.assign(
     {
-      serverIp: "msk.netrix.pw:15216",
+      serverIp: "185.9.145.101:32442",
       version: "1.21.11",
       discordUrl: "",
       checkout: { rich: "", premium: "", legend: "" },
@@ -202,7 +202,7 @@
       const online = hasPay(tierInput.value);
 
       if (submitLabel) {
-        submitLabel.textContent = online ? "Перейти к оплате" : "Оформить проходку";
+        submitLabel.textContent = online ? "Перейти к оплате" : "Оформить привилегию";
       }
 
       if (contactInput) {
@@ -288,7 +288,7 @@
         if (hintEl) {
           hintEl.textContent = cfg.autoDeliver
             ? "Ранг выдаётся автоматически после оплаты. Если префикса нет через 5 минут — напиши в Discord."
-            : "После оплаты пришли чек в Discord — выдадим ранг вручную.";
+            : "После оплаты выдадим ранг в Discord — сервер открыт для всех.";
         }
 
         openExternal(url);
@@ -316,7 +316,7 @@
       show(discordBtn, true);
       show(payLink, false);
       if (resultLabel) resultLabel.textContent = "Заявка готова";
-      if (hintEl) hintEl.textContent = "Вставь заявку в тикет «Магазин».";
+      if (hintEl) hintEl.textContent = "Вставь заявку в тикет «Магазин» — после оплаты выдадим ранг.";
 
       show(resultEl, true);
       if (resultEl) {

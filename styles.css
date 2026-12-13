@@ -768,6 +768,17 @@ h1 {
   font-weight: 700;
 }
 
+.pass__note {
+  margin-top: 20px;
+  color: #cfe3f7;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.pass__note code {
+  color: var(--sky);
+}
+
 .pass__alt {
   margin-top: 24px;
   padding-top: 16px;
