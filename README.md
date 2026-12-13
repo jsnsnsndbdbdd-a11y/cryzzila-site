@@ -41,12 +41,30 @@ window.CRYZZILA = {
 
 | Ранг | Группа | Цена | Что даёт |
 | --- | --- | --- | --- |
-| Богач | `rich` | 149 ₽ / сезон | префикс, цветной ник, таблички, `authme.vip`, `clan.vip` |
+| Богач | `rich` | 149 ₽ / сезон | префикс, `/nick` с цветом, цветные таблички, `authme.vip` |
 | Премиум | `premium` | 349 ₽ / сезон | всё из «Богач» + `/hat`, `/enderchest`, `/workbench`, `/anvil`, `/back`, 5 домов, цветной чат |
 | Легенда | `legend` | 699 ₽ / сезон | всё из «Премиум» + дома без лимита, `/joinfullserver`, `/ptime`, `/pweather` |
 
 Иерархия наследования: `default → player → rich → premium → legend`.
-TAB-префиксы лежат в `/plugins/TAB/groups.yml`.
+Базовые команды (`/home` на 3 дома, `/tpa`, `/warp spawn`) выданы группе
+`default`, чтобы новичок мог играть сразу. TAB-префиксы лежат в
+`/plugins/TAB/groups.yml`, цветные префиксы чата — в `/plugins/CryChat/config.yml`.
+
+### Выдача ранга
+
+Онлайн-оплаты пока нет, поэтому после перевода в Discord выдай группу вручную:
+
+```bash
+lp user <ник> parent add premium   # или rich / legend
+lp user <ник> parent remove premium  # в конце сезона
+```
+
+Проверить, что права подхватились:
+
+```bash
+lp group premium permission check essentials.hat
+lp group legend permission check essentials.sethome.multiple.unlimited
+```
 
 Чтобы поменять цену — поправь число в `.tier__amount` и в `.tier-pick__price`.
 Новый ранг: сначала группа в LuckPerms (`lp creategroup`), затем карточка
