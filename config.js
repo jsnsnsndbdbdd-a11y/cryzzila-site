@@ -1,7 +1,7 @@
 // Настройки сайта. Меняй только значения справа.
 window.CRYZZILA = {
   // IP с портом, как в игре
-  serverIp: "185.9.145.101:32442",
+  serverIp: "msk.netrix.pw:15216",
   version: "1.21.11",
 
   // Ссылка-приглашение Discord: "https://discord.gg/xxxxxxx"

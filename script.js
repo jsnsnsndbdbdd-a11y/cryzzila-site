@@ -3,7 +3,7 @@
 
   const cfg = Object.assign(
     {
-      serverIp: "185.9.145.101:32442",
+      serverIp: "msk.netrix.pw:15216",
       version: "1.21.11",
       discordUrl: "",
       checkout: { rich: "", premium: "", legend: "" },
@@ -304,7 +304,7 @@
       }
 
       const text = [
-        "Заявка на привилегию · pulse.smp",
+        "Заявка на привилегию · orbit.smp",
         "Ранг: " + (TIERS[tier] || tier),
         "Ник: " + nick,
         "Контакт: " + email

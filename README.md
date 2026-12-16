@@ -1,4 +1,4 @@
-# Сайт pulse.smp
+# Сайт orbit.smp
 
 Одностраничный лендинг сервера. Статика без сборки и зависимостей: HTML, CSS, JS.
 
@@ -18,7 +18,7 @@ cryzzila-site/
 
 ```js
 window.CRYZZILA = {
-  serverIp: "185.9.145.101:32442",
+  serverIp: "msk.netrix.pw:15216",
   version: "1.21.11",
   discordUrl: "https://discord.gg/9hMByZSHX5",
   checkout: {            // ссылки на товары донат-платформы
@@ -141,7 +141,7 @@ py -m http.server 4173 --directory cryzzila-site
 cd cryzzila-site
 git init
 git add .
-git commit -m "pulse.smp landing"
+git commit -m "orbit.smp landing"
 git branch -M main
 git remote add origin https://github.com/<username>/cryzzila-site.git
 git push -u origin main
