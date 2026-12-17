@@ -70,13 +70,13 @@
         <nav class="nav__links" aria-label="Основная навигация">
           <a href="#server">Сервер</a>
           <a href="#how">Как играть</a>
-          <a href="#pass">Привилегии</a>
+          <a href="#vip">VIP</a>
           <a href="#rules">Правила</a>
           <a data-link="discord" href="#">Discord</a>
         </nav>
 
         <div class="nav__actions">
-          <a class="btn btn--primary btn--sm" href="#pass">Подать заявку</a>
+          <a class="btn btn--primary btn--sm" href="#vip">Купить VIP</a>
         </div>
 
         <button
@@ -94,11 +94,11 @@
       <div class="nav__mobile" id="nav-mobile">
         <a href="#server">Сервер</a>
         <a href="#how">Как играть</a>
-        <a href="#pass">Привилегии</a>
+        <a href="#vip">VIP</a>
         <a href="#rules">Правила</a>
         <a data-link="discord" href="#">Discord</a>
         <div class="nav__mobile-actions">
-          <a class="btn btn--primary" href="#pass">Подать заявку</a>
+          <a class="btn btn--primary" href="#vip">Купить VIP</a>
         </div>
       </div>
     </header>
@@ -128,7 +128,7 @@
             </div>
 
             <div class="hero__actions">
-              <a class="btn btn--primary" href="#pass">Купить привилегию</a>
+              <a class="btn btn--primary" href="#vip">Купить VIP</a>
               <a class="btn btn--dark" data-link="discord" href="#">
                 <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg>
                 Discord
@@ -883,44 +883,43 @@
         </div>
       </section>
 
-      <section class="section" id="pass">
+      <section class="section" id="vip">
         <div class="wrap">
           <article class="pass">
             <div class="pass__info">
-              <h2>Привилегии сервера</h2>
+              <span class="vip-badge">VIP</span>
+              <h2>VIP-привилегия</h2>
               <p class="pass__lede">
-                Один платёж до конца сезона. Ранг привязан к нику и даёт
-                косметику и удобные команды — без креатива, предметов и
-                преимущества в PvP.
+                Единственный донат-ранг на сервере. Один платёж до конца сезона:
+                ранг привязан к нику и даёт косметику и удобные команды — без
+                креатива, предметов и преимущества в PvP.
               </p>
 
               <ul class="pass__list">
-                <li>Префикс «Премиум» в чате и табе</li>
+                <li>Префикс «VIP» в чате и табе</li>
                 <li><code>/hat</code>, <code>/enderchest</code>, <code>/workbench</code>, <code>/anvil</code></li>
                 <li><code>/back</code> и пять точек дома</li>
                 <li>Цветной ник и цветной чат</li>
-                <li>Всё, что входит в привилегию «Богач»</li>
+                <li><code>/nick</code> с цветом и цветные таблички</li>
+                <li><code>/ptime</code> и <code>/pweather</code></li>
+                <li>Вход на полный сервер</li>
+                <li>Никаких предметов и преимуществ в PvP</li>
               </ul>
 
               <p class="pass__note">
-                Оплата в Discord. После неё выдадим ранг на твой ник — сервер
+                Оплата в Discord. После неё выдадим VIP на твой ник — сервер
                 открыт для всех, заходить можно сразу.
-              </p>
-
-              <p class="pass__alt">
-                Нужен «Богач» за 149 ₽ или «Легенда» за 699 ₽ — напиши в
-                Discord, поможем выбрать без навязывания.
               </p>
             </div>
 
             <div class="pass__buy">
               <div class="pass__price">
-                <strong>349</strong>
+                <strong data-vip-price>149</strong>
                 <span>₽ за сезон</span>
               </div>
 
               <form class="apply" id="order-form" novalidate>
-                <input type="hidden" name="tier" value="premium" />
+                <input type="hidden" name="tier" value="vip" />
 
                 <label class="apply__field">
                   <span>Ник в Minecraft</span>
@@ -952,7 +951,7 @@
                 </label>
 
                 <button class="btn btn--primary btn--wide" type="submit" id="order-submit">
-                  <span id="order-submit-label">Оформить привилегию</span>
+                  <span id="order-submit-label">Оформить VIP</span>
                 </button>
 
                 <p class="form-error" id="order-error" role="alert"></p>
@@ -1022,7 +1021,7 @@
           <nav class="footer__links" aria-label="Ссылки в подвале">
             <a href="#server">Сервер</a>
             <a href="#how">Как играть</a>
-            <a href="#pass">Привилегии</a>
+            <a href="#vip">VIP</a>
             <a data-link="discord" href="#">Discord</a>
             <a href="#top">Наверх</a>
           </nav>
@@ -1043,7 +1042,4 @@
     <script src="script.js"></script>
   </body>
 </html>
-          </div>
-        </div>
-      </section>
 

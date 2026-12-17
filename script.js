@@ -6,7 +6,8 @@
       serverIp: "msk.netrix.pw:15216",
       version: "1.21.11",
       discordUrl: "",
-      checkout: { rich: "", premium: "", legend: "" },
+      vipPrice: 149,
+      checkout: { vip: "" },
       autoDeliver: false,
       refreshMs: 60000
     },
@@ -37,6 +38,10 @@
 
   $$("[data-version]").forEach((el) => {
     el.textContent = cfg.version;
+  });
+
+  $$("[data-vip-price]").forEach((el) => {
+    el.textContent = String(cfg.vipPrice);
   });
 
   $$("[data-year]").forEach((el) => {
@@ -154,7 +159,7 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const TIERS = { rich: "Богач", premium: "Премиум", legend: "Легенда" };
+  const TIERS = { vip: "VIP" };
 
   const checkout = cfg.checkout || {};
 
@@ -202,7 +207,7 @@
       const online = hasPay(tierInput.value);
 
       if (submitLabel) {
-        submitLabel.textContent = online ? "Перейти к оплате" : "Оформить привилегию";
+        submitLabel.textContent = online ? "Перейти к оплате" : "Оформить VIP";
       }
 
       if (contactInput) {
@@ -215,8 +220,8 @@
 
     if (ledeEl) {
       ledeEl.textContent = Object.keys(TIERS).some(hasPay)
-        ? "Выбери ранг и напиши ник — сайт откроет страницу оплаты. Пароль от аккаунта вводить не нужно."
-        : "Заполни поля — сайт соберёт заявку. Отправишь её в Discord, там оплата и выдача ранга.";
+        ? "Напиши ник — сайт откроет страницу оплаты VIP. Пароль от аккаунта вводить не нужно."
+        : "Заполни поля — сайт соберёт заявку. Отправишь её в Discord, там оплата и выдача VIP.";
     }
 
     syncMode();
@@ -287,8 +292,8 @@
         if (resultLabel) resultLabel.textContent = "Оплата открыта";
         if (hintEl) {
           hintEl.textContent = cfg.autoDeliver
-            ? "Ранг выдаётся автоматически после оплаты. Если префикса нет через 5 минут — напиши в Discord."
-            : "После оплаты выдадим ранг в Discord — сервер открыт для всех.";
+            ? "VIP выдаётся автоматически после оплаты. Если префикса нет через 5 минут — напиши в Discord."
+            : "После оплаты выдадим VIP в Discord — сервер открыт для всех.";
         }
 
         openExternal(url);
@@ -304,7 +309,7 @@
       }
 
       const text = [
-        "Заявка на привилегию · orbit.smp",
+        "Заявка на VIP · orbit.smp",
         "Ранг: " + (TIERS[tier] || tier),
         "Ник: " + nick,
         "Контакт: " + email
@@ -316,7 +321,7 @@
       show(discordBtn, true);
       show(payLink, false);
       if (resultLabel) resultLabel.textContent = "Заявка готова";
-      if (hintEl) hintEl.textContent = "Вставь заявку в тикет «Магазин» — после оплаты выдадим ранг.";
+      if (hintEl) hintEl.textContent = "Вставь заявку в тикет «Магазин» — после оплаты выдадим VIP.";
 
       show(resultEl, true);
       if (resultEl) {
